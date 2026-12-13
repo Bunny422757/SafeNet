@@ -1,6 +1,12 @@
 # SafeNet
 
-**[Try Interactive Demo](https://bunny422757.github.io/SafeNet/)**
+**[Launch SafeNet](https://safenet.tail4a8f64.ts.net/)** (live Django application) | [Try the static demo](https://bunny422757.github.io/SafeNet/) (simulated workflow)
+
+The live app runs the original Django moderation workflow and uses the genuine BERT model and adapted checkpoint to score synchronized comments.
+
+- **Availability.** The live app runs on a laptop through Tailscale Funnel. It is available while the laptop is awake, online, and running SafeNet. The static demo remains available separately.
+- **Google access.** Users connect a channel they manage with read-only YouTube OAuth. If the YouTube project is in External Testing, only listed test users can consent and refresh tokens expire after seven days. Wider access is subject to [Google OAuth verification](https://support.google.com/cloud/answer/13463073). [Google audience and testing restrictions](https://support.google.com/cloud/answer/15549945).
+- **Comment sync and quota.** The hosted service syncs published comments on public videos owned by the connected channel. YouTube removals are disabled on the hosted instance. All hosted users share the project's YouTube Data API quota. The default allocation for these read endpoints is 10,000 units per day, with one unit per list request or additional page and a reset at midnight Pacific Time. The project's actual allocation is shown in Google Cloud. [YouTube Data API quota costs](https://developers.google.com/youtube/data/determine_quota_cost).
 
 ![Python 3.13](https://img.shields.io/badge/Python-3.13-3776AB)
 ![Django 5.2 LTS](https://img.shields.io/badge/Django-5.2_LTS-092E20)
