@@ -1,5 +1,7 @@
 # SafeNet
 
+**[Try Interactive Demo](https://bunny422757.github.io/SafeNet/)**
+
 ![Python 3.13](https://img.shields.io/badge/Python-3.13-3776AB)
 ![Django 5.2 LTS](https://img.shields.io/badge/Django-5.2_LTS-092E20)
 ![License MIT](https://img.shields.io/badge/License-MIT-2448D6)
