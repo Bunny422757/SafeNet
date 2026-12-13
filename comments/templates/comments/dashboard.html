@@ -1,0 +1,406 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}SafeNet AI Dashboard — {{ channel_display_name|default:"Dashboard" }}{% endblock %}
+
+{% block content %}
+<div class="sn-workspace{% if current_video_id %} sn-video-workspace{% endif %}">
+
+  <!-- Dashboard Header Bar -->
+  <header class="sn-page-header">
+    <div class="d-flex align-items-center mb-2 mb-md-0">
+      <div>
+        <h1>{% if current_video_id %}Moderation queue{% else %}{{ channel_display_name|default:"SafeNet AI" }} Dashboard{% endif %}</h1>
+      </div>
+    </div>
+    <div class="sn-inline-actions">
+      {% if current_video_id %}
+      <a href="{% url 'dashboard' %}" class="sn-btn sn-btn-outline sn-btn-sm">
+        &larr; All Channel Videos
+      </a>
+      {% elif not no_verified_channel %}
+      <form method="post" action="{% url 'fetch_all_comments' %}" class="mb-0 sn-sync-form">
+        {% csrf_token %}
+        <input type="hidden" name="current_video_id" value="{{ current_video_id|default:'' }}" />
+        <button type="submit" class="sn-btn sn-btn-primary">
+          Fetch Channel Videos
+        </button>
+      </form>
+      {% endif %}
+    </div>
+  </header>
+
+  {% if no_verified_channel %}
+  <div class="alert alert-warning text-center my-4 p-4 shadow-sm" style="border-radius: 8px;">
+    <h4 class="font-weight-bold text-dark">Connect Your YouTube Channel</h4>
+    <p class="text-muted mb-3">Connect your YouTube channel to access your dashboard and monitor comments.</p>
+    <a href="{% url 'oauth_connect' %}" class="sn-btn sn-btn-primary">Connect YouTube Channel</a>
+  </div>
+  {% endif %}
+
+  <!-- MAIN CHANNEL DASHBOARD: Focus on Channel Videos -->
+  {% if not current_video_id %}
+  {% if not no_verified_channel %}
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <div>
+      <h2 class="sn-section-heading mb-1">Your Channel Videos</h2>
+      <div class="text-muted small">
+        Displaying all synchronized uploads and Shorts from <strong>{{ channel_display_name }}</strong>.
+      </div>
+    </div>
+    <div>
+      <span class="sn-badge sn-badge-deleted">
+        {{ channel_videos_count }} Uploads Monitored
+      </span>
+    </div>
+  </div>
+
+  {% endif %}
+
+  <!-- Video Cards Grid -->
+  <div class="row">
+    {% for video in videos_data %}
+    <div class="col-lg-4 col-md-6 mb-4">
+      <div class="sn-video-card">
+        <div class="sn-video-thumb">
+          <img loading="lazy" src="{{ video.thumbnail_url }}" alt="{{ video.name }}"
+            onerror="this.hidden=true" />
+          {% if video.is_short %}
+          <span class="sn-video-badge" style="background: var(--sn-primary, #d32f2f); color: #fff;">
+            &#9658; Short
+          </span>
+          {% else %}
+          <span class="sn-video-badge" style="background: #212529; color: #fff;">
+            Video
+          </span>
+          {% endif %}
+        </div>
+
+        <div class="p-3 d-flex flex-column" style="flex: 1;">
+          <h5 class="sn-video-title mb-2" title="{{ video.name }}">
+            {{ video.name }}
+          </h5>
+          <div class="small text-muted mb-1 d-flex justify-content-between align-items-center">
+            <span>ID: <code>{{ video.video_id }}</code></span>
+            <a href="{{ video.link }}" target="_blank" rel="noopener" class="small font-weight-bold" style="color: var(--sn-primary);">
+              Watch on YouTube &nearr;
+            </a>
+          </div>
+          <div class="small text-muted mb-3">
+            <span>Synchronized on {{ video.created_at|date:"M d, Y" }}</span>
+          </div>
+
+          <!-- Per-Video Comment Statistics -->
+          <div class="d-flex justify-content-between text-center small font-weight-bold bg-light p-2 rounded mb-3">
+            <div class="px-1">
+              <span class="text-secondary d-block">Total</span>
+              <span class="badge badge-secondary">{{ video.stats.total }}</span>
+            </div>
+            <div class="px-1">
+              <span class="text-warning d-block">Review</span>
+              <span class="badge badge-warning text-dark">{{ video.stats.review }}</span>
+            </div>
+            <div class="px-1">
+              <span class="text-success d-block">Neutral</span>
+              <span class="badge badge-success">{{ video.stats.neutral }}</span>
+            </div>
+            <div class="px-1">
+              <span class="text-danger d-block">Deleted</span>
+              <span class="badge badge-danger">{{ video.stats.deleted }}</span>
+            </div>
+          </div>
+
+          <!-- Action Button -->
+          <div class="mt-auto">
+            <a href="{% url 'dashboard_video' video.video_id %}" class="sn-btn sn-btn-primary sn-btn-block">
+              Manage Comments &rarr;
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+    {% empty %}
+    {% if not no_verified_channel %}
+    <div class="col-12">
+      <div class="sn-card text-center py-5">
+        <div class="sn-card-body">
+          <h5 class="font-weight-bold text-dark mb-2">No Videos Discovered Yet</h5>
+          <p class="text-muted mb-4">
+            Click "Fetch Channel Videos" above to synchronize uploaded videos and Shorts from your YouTube channel.
+          </p>
+          <form method="post" action="{% url 'fetch_all_comments' %}" class="d-inline">
+            {% csrf_token %}
+            <button type="submit" class="sn-btn sn-btn-primary">
+              Fetch Channel Videos Now
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+    {% endif %}
+    {% endfor %}
+  </div>
+
+  <!-- INDIVIDUAL VIDEO MODERATION VIEW: Focused on Selected Video -->
+  {% else %}
+  <section class="sn-video-summary" aria-labelledby="video-title">
+    <a class="sn-summary-thumbnail" href="https://www.youtube.com/{% if current_video_is_short %}shorts/{{ current_video_id }}{% else %}watch?v={{ current_video_id }}{% endif %}"
+      target="_blank" rel="noopener" aria-label="Watch {{ current_video_name }} on YouTube">
+      <img src="https://img.youtube.com/vi/{{ current_video_id }}/mqdefault.jpg" alt="">
+    </a>
+    <div class="sn-summary-content">
+      <div class="sn-summary-heading">
+        <div>
+          <h2 class="sn-section-heading" id="video-title">{{ current_video_name }}</h2>
+          <p class="sn-sync-status">
+            {% if current_video_obj.sync_status == 'failed' %}
+              <span class="sn-badge sn-badge-review">Last sync failed</span>
+            {% elif current_video_obj.sync_status == 'needs_attention' %}
+              <span class="sn-badge sn-badge-review">Sync needs attention</span>
+            {% endif %}
+            {% if current_video_obj.last_sync_at %}Last synced {{ current_video_obj.last_sync_at|date:"M j, Y, H:i" }}
+            {% else %}No completed sync recorded{% endif %}
+          </p>
+        </div>
+        <form method="post" action="{% url 'fetch_comments' %}" class="sn-sync-form">
+          {% csrf_token %}
+          <input type="hidden" name="video_id" value="{{ current_video_id }}">
+          <button type="submit" class="sn-btn sn-btn-primary">Sync comments</button>
+        </form>
+      </div>
+      <dl class="sn-summary-stats">
+        <div><dt>analyzed</dt><dd>{{ stats.analyzed }}</dd></div>
+        <div class="sn-summary-review"><dt>need review</dt><dd>{{ stats.review }}</dd></div>
+        <div><dt>neutral</dt><dd>{{ stats.neutral }}</dd></div>
+        <div><dt>toxic</dt><dd>{{ stats.toxic }}</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <div class="sn-review-workbench">
+  <section class="sn-queue" aria-labelledby="comments-heading">
+    <h2 class="sr-only" id="comments-heading" tabindex="-1">Comments</h2>
+    <form method="get" class="sn-filter-form" role="search">
+      <input type="hidden" name="tab" value="{{ active_tab }}">
+      <div class="sn-search">
+        <label class="sr-only" for="{{ filters.q.id_for_label }}">{{ filters.q.label }}</label>
+        {{ filters.q }}
+        <button type="submit" class="sn-btn sn-btn-outline">Search</button>
+        {% if filtered %}<a href="?tab={{ active_tab }}" class="sn-btn sn-btn-outline">Clear</a>{% endif %}
+      </div>
+      <details class="sn-filter-options"{% if filtered or filters.errors %} open{% endif %}>
+        <summary>Filters</summary>
+        <div class="sn-filter-grid">
+          {% for field in filters %}
+          {% if field.name != 'q' %}
+          <div>
+            {{ field.label_tag }}
+            {{ field }}
+            {{ field.errors }}
+          </div>
+          {% endif %}
+          {% endfor %}
+        </div>
+      </details>
+      {{ filters.q.errors }}
+    </form>
+    <ul class="nav sn-queue-tabs" id="commentTabs" role="tablist">
+      {% for tab in tabs %}
+      <li class="nav-item" role="presentation">
+        <a class="nav-link{% if tab.key == active_tab %} active{% endif %}" id="{{ tab.key }}-tab" data-toggle="tab"
+          href="#{{ tab.key }}" role="tab" aria-controls="{{ tab.key }}"
+          aria-selected="{% if tab.key == active_tab %}true{% else %}false{% endif %}">
+          {% if tab.key == 'deleted' %}Removed{% else %}{{ tab.label }}{% endif %} <span>({{ tab.count }})</span>
+        </a>
+      </li>
+      {% endfor %}
+    </ul>
+    <div class="tab-content">
+      {% for tab in tabs %}
+      <div class="tab-pane{% if tab.key == active_tab %} active{% endif %}" id="{{ tab.key }}"
+        role="tabpanel" aria-labelledby="{{ tab.key }}-tab">
+        {% for comment in tab.page %}
+          {% include 'comments/comment_card.html' %}
+        {% empty %}
+        <p class="sn-empty-queue">{% if filtered %}No comments match these filters in this tab.{% elif tab.key == 'review' %}Your review queue is clear.{% else %}No {{ tab.label|lower }} comments for this video.{% endif %}</p>
+        {% endfor %}
+        {% if tab.page.has_other_pages %}
+        <nav class="sn-pagination" aria-label="{{ tab.label }} pages">
+          {% if tab.page.has_previous %}
+          <a class="sn-btn sn-btn-outline" href="{% querystring tab=tab.key page=tab.page.previous_page_number %}#comments-heading">Previous</a>
+          {% endif %}
+          <span>Page {{ tab.page.number }} of {{ tab.page.paginator.num_pages }}</span>
+          {% if tab.page.has_next %}
+          <a class="sn-btn sn-btn-outline" href="{% querystring tab=tab.key page=tab.page.next_page_number %}#comments-heading">Next</a>
+          {% endif %}
+        </nav>
+        {% endif %}
+      </div>
+      {% endfor %}
+    </div>
+  </section>
+
+  <aside class="sn-review-pane" aria-labelledby="review-heading">
+    <section class="sn-review-inspector">
+      <h2 class="sn-section-heading" id="review-heading" tabindex="-1">Review comment</h2>
+      <div class="sn-review-selection" id="review-selection" aria-live="polite">
+        <p class="sn-review-placeholder">Select a comment to see its details.</p>
+      </div>
+    </section>
+    <details class="sn-language-summary">
+      <summary>Language and script</summary>
+      {% if languages %}
+      <ul class="sn-data-list">
+        {% for language in languages %}
+        <li><span>{{ language.language|default:"Unconfirmed" }}</span><strong>{{ language.count }}</strong></li>
+        {% endfor %}
+      </ul>
+      {% else %}<p class="text-muted mb-0">No synchronized comments yet.</p>{% endif %}
+    </details>
+    <section class="sn-recent-activity" aria-labelledby="recent-moderation">
+      <h2 class="sn-section-heading mb-3" id="recent-moderation">Recent activity</h2>
+      {% if recent_actions %}
+      <ul class="sn-data-list">
+        {% for action in recent_actions %}
+        <li>
+          <div>
+            <strong>{{ action.get_action_display }}</strong>
+            <span class="d-block small text-muted">{{ action.created_at|date:"M j, H:i" }} &middot; {{ action.user.username|default:"SafeNet" }}</span>
+          </div>
+          <span class="sn-badge sn-badge-{% if action.success == None %}review{% elif action.success %}neutral{% else %}toxic{% endif %}">
+            {% if action.success == None %}Pending{% elif action.success %}Recorded{% else %}Failed{% endif %}
+          </span>
+        </li>
+        {% endfor %}
+      </ul>
+      {% else %}<p class="text-muted mb-0">No moderation activity recorded yet.</p>{% endif %}
+    </section>
+  </aside>
+  </div>
+
+  <!-- Neutral Modal -->
+  <div class="modal fade" id="neutralModal" tabindex="-1" role="dialog" aria-labelledby="neutralModalLabel"
+    aria-hidden="true">
+    <div class="modal-dialog" role="document">
+      <div class="modal-content">
+        <form class="sn-moderation-form" method="post" action="{% url 'neutral_and_queue' %}">
+          {% csrf_token %}
+          <div class="modal-header">
+            <h5 class="modal-title font-weight-bold" id="neutralModalLabel">
+              Mark as Neutral
+            </h5>
+            <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+              <span aria-hidden="true">&times;</span>
+            </button>
+          </div>
+          <div class="modal-body">
+            <input type="hidden" id="neutralCommentId" name="comment_id" />
+            <div class="form-group">
+              <label for="neutralLanguage">Language Type</label>
+              <select class="form-control" id="neutralLanguage" name="language_type" required>
+                <option value="">Select Language</option>
+                <option value="Telugu">Telugu</option>
+                <option value="English">English</option>
+                <option value="Hybrid">Hybrid</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="neutralToxicWord">Toxic Word</label>
+              <input type="text" class="form-control" id="neutralToxicWord" name="toxic_word" value="NULL" readonly />
+            </div>
+            <div class="form-group">
+              <label for="neutralContext">Context</label>
+              <textarea class="form-control" id="neutralContext" name="context" rows="3" readonly></textarea>
+            </div>
+            <div class="form-group">
+              <label for="neutralCategory">Category of Toxicity</label>
+              <input type="text" class="form-control" id="neutralCategory" name="toxicity_category" value="Neutral"
+                readonly />
+            </div>
+          </div>
+          <p class="sn-form-error alert alert-danger mx-3" role="alert" hidden></p>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" data-dismiss="modal">
+              Cancel
+            </button>
+            <button type="submit" class="sn-btn sn-btn-primary">
+              Mark as Neutral &amp; Queue for Retraining
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Reclassification Modal -->
+  <div class="modal fade" id="reclassifyModal" tabindex="-1" role="dialog" aria-labelledby="reclassifyModalLabel"
+    aria-hidden="true">
+    <div class="modal-dialog" role="document">
+      <div class="modal-content">
+        <form class="sn-moderation-form" method="post" action="{% url 'reclassify_and_delete' %}">
+          {% csrf_token %}
+          <div class="modal-header">
+            <h5 class="modal-title font-weight-bold" id="reclassifyModalLabel">
+              Review toxic comment
+            </h5>
+            <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+              <span aria-hidden="true">&times;</span>
+            </button>
+          </div>
+          <div class="modal-body">
+            <input type="hidden" id="modalCommentId" name="comment_id" />
+            <div class="form-group">
+              <label for="modalLanguage">Language Type</label>
+              <select class="form-control" id="modalLanguage" name="language_type" required>
+                <option value="">Select Language</option>
+                <option value="Telugu">Telugu</option>
+                <option value="English">English</option>
+                <option value="Hybrid">Hybrid</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="modalToxicWord">Toxic Word
+                <span class="text-muted" style="font-size: 12px">(Add Toxic word in the comment)</span></label>
+              <input type="text" class="form-control" id="modalToxicWord" name="toxic_word"
+                placeholder="Enter toxic word from comment" maxlength="255" required />
+            </div>
+            <div class="form-group">
+              <label for="modalContext">Context</label>
+              <textarea class="form-control" id="modalContext" name="context" rows="3" readonly></textarea>
+            </div>
+            <div class="form-group">
+              <label for="modalCategory">Category of Toxicity</label>
+              <select class="form-control" id="modalCategory" name="toxicity_category" required>
+                <option value="">Select Category</option>
+                <option value="Abusive / Insult">Abusive / Insult</option>
+                <option value="Harassment / Bullying">
+                  Harassment / Bullying
+                </option>
+                <option value="Hate Speech">Hate Speech</option>
+                <option value="Other">Other</option>
+                <option value="Sexual / Obscene">Sexual / Obscene</option>
+              </select>
+            </div>
+          </div>
+          <p class="sn-form-error alert alert-danger mx-3" role="alert" hidden></p>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" data-dismiss="modal">
+              Cancel
+            </button>
+            <button type="submit" name="intent" value="label" class="sn-btn sn-btn-outline">
+              Save correction only
+            </button>
+            <button type="submit" name="intent" value="delete" class="sn-btn sn-btn-danger">
+              Confirm YouTube removal
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+  {% endif %}
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{% static 'comments/js/moderation.js' %}" defer></script>
+{% endblock %}

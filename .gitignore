@@ -1,0 +1,74 @@
+# Python environments and build output
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage*
+htmlcov/
+venv/
+.venv/
+env/
+build/
+dist/
+*.egg-info/
+
+# Local Django runtime and private data
+*.log
+*.sqlite
+*.sqlite3
+*.sqlite-*
+*.sqlite3-*
+*.db
+*.db-*
+/media/
+/staticfiles/
+/static/tiles/
+/static/*.flag
+/Media/
+/MP AD.png
+/comments/**/retrain_queue.csv
+/comments/**/retrain_flag.txt
+/reviewed-feedback*.jsonl
+/feedback_exports/
+/VERIFICATION_REPORT.md
+
+# Credentials and local environment
+.env
+.env.*
+!.env.example
+client_secret*.json
+credentials*.json
+token*.json
+*.pickle
+*.pkl
+*.pem
+*.key
+*.pfx
+*.p12
+
+# Model weights, private training data, and experiment outputs
+.huggingface/
+*.joblib
+*.safetensors
+*.onnx
+*.pt
+*.pth
+*.ckpt
+/toxicity_models/models/
+/toxicity_models/models_locked/
+/toxicity_models/cleaned_shuffled_dataset.csv
+/toxicity_models/benchmark/local_data/
+/toxicity_models/benchmark/local_runs/
+/toxicity_models/benchmark/independent_predictions.csv
+*.bak
+*.tmp
+
+# Editor, OS and prepublication workspace files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+.local/
+.publication/
+PUBLICATION_REPORT.md

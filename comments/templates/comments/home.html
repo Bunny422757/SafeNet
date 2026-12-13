@@ -1,0 +1,167 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}SafeNet AI — Creator Home{% endblock %}
+
+{% block content %}
+<div class="sn-workspace">
+
+  <!-- Connected Channel Overview Card -->
+  <div class="sn-home-hero d-flex flex-wrap justify-content-between align-items-center">
+    <div class="d-flex align-items-center mb-3 mb-md-0">
+      <div>
+        <div class="d-flex align-items-center flex-wrap" style="gap: 8px;">
+          <h1>{{ channel_display_name|default:"SafeNet AI" }}</h1>
+          {% if not no_verified_channel %}
+          <span class="sn-badge sn-badge-safe font-weight-bold">
+            &#10003; Channel Connected
+          </span>
+          {% else %}
+          <span class="sn-badge sn-badge-review font-weight-bold">
+            Channel Not Connected
+          </span>
+          {% endif %}
+        </div>
+        <div class="small text-muted mt-1">
+          Review the comments on your YouTube videos.
+        </div>
+      </div>
+    </div>
+    <div class="d-flex align-items-center flex-wrap" style="gap: 8px;">
+      {% if not no_verified_channel %}
+      <a href="{% url 'oauth_connect' %}" class="sn-btn sn-btn-outline sn-btn-sm">
+        Channel settings
+      </a>
+      <a href="{% url 'dashboard' %}" class="sn-btn sn-btn-primary sn-btn-sm shadow-sm">
+        Open dashboard &rarr;
+      </a>
+      {% else %}
+      <a href="{% url 'oauth_connect' %}" class="sn-btn sn-btn-primary sn-btn-sm shadow-sm">
+        Connect channel &rarr;
+      </a>
+      {% endif %}
+    </div>
+  </div>
+
+  {% if no_verified_channel %}
+  <!-- Channel Connection Prompt -->
+  <div class="sn-card shadow-sm mb-4 text-center p-5">
+    <div class="mb-3">
+      <svg xmlns="http://www.w3.org/2000/svg" width="56" height="56" viewBox="0 0 24 24" fill="var(--sn-primary, #d32f2f)">
+        <path d="M19.615 3.184c-3.604-.246-11.631-.245-15.23 0-3.897.266-4.356 2.62-4.385 8.816.029 6.185.484 8.549 4.385 8.816 3.6.245 11.626.246 15.23 0 3.897-.266 4.356-2.62 4.385-8.816-.029-6.185-.484-8.549-4.385-8.816zm-10.615 12.816v-8l8 3.993-8 4.007z"/>
+      </svg>
+    </div>
+    <h3 class="font-weight-bold text-dark mb-2">Connect Your YouTube Channel</h3>
+    <p class="text-muted mx-auto mb-4" style="max-width: 540px;">
+      SafeNet AI requires a verified YouTube connection to synchronize your published videos, detect harmful or toxic comments, and execute automated moderation actions.
+    </p>
+    <div>
+      <a href="{% url 'oauth_connect' %}" class="sn-btn sn-btn-primary px-4 py-2 font-weight-bold">
+        Connect &amp; Authorize Channel
+      </a>
+    </div>
+  </div>
+
+  {% elif not channel_videos_info %}
+  <!-- No Monitored Videos State (critical assertion string preserved) -->
+  <div class="sn-card shadow-sm mb-4 text-center p-5">
+    <div class="mb-3">
+      <svg xmlns="http://www.w3.org/2000/svg" width="56" height="56" viewBox="0 0 24 24" fill="#9e9e9e">
+        <path d="M4 6H2v14c0 1.1.9 2 2 2h14v-2H4V6zm16-4H8c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-8 12.5v-9l6 4.5-6 4.5z"/>
+      </svg>
+    </div>
+    <h4 class="font-weight-bold text-dark mb-2">No Monitored Videos Found</h4>
+    <p class="text-muted mx-auto mb-4" style="max-width: 500px;">
+      No videos are currently being monitored for your channel. As soon as you publish uploads or synchronize comments, they will appear here.
+    </p>
+    <div>
+      <a href="{% url 'dashboard' %}" class="sn-btn sn-btn-outline px-4 py-2 font-weight-bold">
+        Open Creator Dashboard
+      </a>
+    </div>
+  </div>
+
+  {% else %}
+  <!-- Synchronized Videos Header -->
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h5 class="font-weight-bold text-dark mb-0">
+      Synchronized Channel Videos ({{ channel_videos_info|length }})
+    </h5>
+    <a href="{% url 'dashboard' %}" class="font-weight-bold text-danger small">
+      View in Dashboard &rarr;
+    </a>
+  </div>
+
+  <!-- Video Cards Grid -->
+  <div class="row">
+    {% for vid, link, stats in channel_videos_info %}
+    <div class="col-12 col-md-6 col-lg-4 mb-4">
+      <div class="sn-video-card shadow-sm">
+        <div class="sn-video-thumb">
+          <img
+            loading="lazy"
+            src="https://img.youtube.com/vi/{{ vid }}/mqdefault.jpg"
+            alt="Video {{ forloop.counter }} — {{ vid }}"
+            onerror="this.hidden=true"
+          />
+          <span class="sn-video-badge" style="background: var(--sn-primary, #d32f2f); color: #fff;">
+            Monitored
+          </span>
+        </div>
+        <div class="p-3 d-flex flex-column" style="flex: 1;">
+          <h5 class="sn-video-title mb-2" title="Video {{ forloop.counter }} — {{ vid }}">
+            Video {{ forloop.counter }} — {{ vid }}
+          </h5>
+
+          <!-- Per-Video Moderation Statistics -->
+          <div class="d-flex justify-content-between text-center small font-weight-bold bg-light p-2 rounded mb-3">
+            <div class="px-1">
+              <span class="text-secondary d-block">Total</span>
+              <span class="badge badge-secondary">{{ stats.total }}</span>
+            </div>
+            <div class="px-1">
+              <span class="text-warning d-block">Review</span>
+              <span class="badge badge-warning text-dark">{{ stats.review }}</span>
+            </div>
+            <div class="px-1">
+              <span class="text-success d-block">Neutral</span>
+              <span class="badge badge-success">{{ stats.neutral }}</span>
+            </div>
+            <div class="px-1">
+              <span class="text-danger d-block">Toxic</span>
+              <span class="badge badge-danger">{{ stats.toxic }}</span>
+            </div>
+          </div>
+
+          <!-- Action Buttons -->
+          <div class="d-flex align-items-center mt-auto" style="gap: 8px;">
+            <a
+              href="{% url 'dashboard_video' vid %}"
+              class="sn-btn sn-btn-primary sn-btn-sm font-weight-bold flex-grow-1"
+            >
+              Moderate Video
+            </a>
+            {% if link %}
+            <a
+              href="{{ link }}"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="sn-btn sn-btn-outline sn-btn-sm"
+              title="Watch on YouTube"
+              aria-label="Watch on YouTube"
+            >
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="var(--sn-primary, #d32f2f)">
+                <path d="M10 15l5.19-3L10 9v6m11.56-7.83c.13.47.22 1.1.28 1.9.07.8.1 1.49.1 2.09L22 12c0 2.19-.16 3.8-.44 4.83-.25.9-.83 1.48-1.73 1.73-.47.13-1.33.22-2.65.28-1.3.07-2.49.1-3.59.1L12 19c-4.19 0-6.8-.16-7.83-.44-.9-.25-1.48-.83-1.73-1.73-.13-.47-.22-1.1-.28-1.9-.07-.8-.1-1.49-.1-2.09L2 12c0-2.19.16-3.8.44-4.83.25-.9.83-1.48 1.73-1.73z"/>
+              </svg>
+            </a>
+            {% endif %}
+          </div>
+        </div>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+  {% endif %}
+
+</div>
+{% endblock %}

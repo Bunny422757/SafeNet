@@ -1,0 +1,483 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Model Performance & Validation | SafeNet AI{% endblock %}
+
+{% block head %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js" integrity="sha384-jb8JQMbMoBUzgWatfe6COACi2ljcDdZQ2OxczGA3bGNeWe+6DChMTBJemed7ZnvJ" crossorigin="anonymous"></script>
+<style>
+  .metric-tile {
+    background: #fff;
+    border-radius: var(--sn-radius, 8px);
+    box-shadow: var(--sn-shadow-sm, 0 1px 3px rgba(0,0,0,0.06));
+    border: 1px solid var(--sn-border, #e2e8f0);
+    padding: 14px 18px;
+    margin-bottom: 14px;
+    text-align: center;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+  .metric-tile:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--sn-shadow-md, 0 4px 12px rgba(0,0,0,0.08));
+  }
+  .metric-tile strong {
+    color: var(--sn-secondary, #6c757d);
+    font-size: 0.82rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  .metric-value {
+    font-size: 1.55rem;
+    font-weight: 700;
+    color: var(--sn-primary, #d32f2f);
+    margin-top: 4px;
+  }
+
+  .viz-card {
+    background: #fff;
+    border-radius: var(--sn-radius, 8px);
+    box-shadow: var(--sn-shadow-sm, 0 1px 3px rgba(0,0,0,0.06));
+    border: 1px solid var(--sn-border, #e2e8f0);
+    padding: 16px 18px;
+    height: 100%;
+    min-height: 250px;
+    transition: box-shadow 0.15s ease;
+  }
+  .viz-card:hover {
+    box-shadow: var(--sn-shadow-md, 0 4px 12px rgba(0,0,0,0.08));
+  }
+  .viz-card h5 {
+    color: #212529;
+    font-size: 0.95rem;
+    font-weight: 700;
+    margin-bottom: 12px;
+    border-bottom: 1px solid #f1f3f5;
+    padding-bottom: 8px;
+  }
+
+  .cm-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.84rem;
+    text-align: center;
+  }
+  .cm-table th, .cm-table td {
+    padding: 8px 6px;
+    border: 1px solid #dee2e6;
+  }
+  .cm-table th {
+    background: #f8f9fa;
+    font-weight: 600;
+  }
+  .cm-cell-highlight {
+    background-color: rgba(211, 47, 47, 0.12);
+    font-weight: bold;
+    color: var(--sn-primary, #d32f2f);
+  }
+
+  .feature-badge {
+    display: inline-block;
+    background-color: #f8f9fa;
+    color: #343a40;
+    border: 1px solid #ced4da;
+    border-radius: 12px;
+    padding: 3px 10px;
+    margin: 3px 2px;
+    font-size: 0.82rem;
+    font-weight: 500;
+  }
+  .feature-class-group {
+    margin-bottom: 14px;
+  }
+  .feature-class-title {
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: #495057;
+    margin-bottom: 6px;
+  }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="container-fluid px-0" style="max-width: 1380px;">
+
+  <!-- Header Bar -->
+  <header class="sn-page-header">
+    <div>
+      <h1>Model performance</h1>
+    </div>
+    {% if user.is_staff or can_retrain %}
+    <div class="d-flex align-items-center" style="gap: 8px;">
+      <form method="post" action="{% url 'retrain_model' %}" class="d-inline" onsubmit="return confirm('Are you sure you want to retrain the auxiliary model using verified feedback?');">
+        {% csrf_token %}
+        <button type="submit" class="sn-btn sn-btn-primary sn-btn-sm" id="btnRetrainModel">
+          &#x21bb; Retrain category model
+        </button>
+      </form>
+    </div>
+    {% endif %}
+  </header>
+
+  {% include 'comments/independent_evaluation.html' %}
+
+  {% if benchmark %}
+  <section class="sn-card sn-card-body mb-4" aria-labelledby="benchmark-heading">
+    <h2 class="sn-section-heading mb-2" id="benchmark-heading">BERT toxicity benchmark</h2>
+    <p class="text-muted">Results from {{ benchmark.samples }} paired examples across English, Telugu script, romanized Telugu, and mixed-language comments.</p>
+    <dl class="row mb-0">
+      <div class="col-6 col-md-3">
+        <dt>Original BERT</dt><dd>{{ benchmark.binary_baseline_correct }} of {{ benchmark.samples }} correct</dd>
+      </div>
+      <div class="col-6 col-md-3">
+        <dt>Adapted BERT</dt><dd>{{ benchmark.binary_adapted_correct }} of {{ benchmark.samples }} correct</dd>
+      </div>
+      <div class="col-6 col-md-3">
+        <dt>Sent to review</dt><dd>{{ benchmark.policy.review }} of {{ benchmark.samples }}</dd>
+      </div>
+      <div class="col-6 col-md-3">
+        <dt>Policy decisions</dt><dd>{{ benchmark.policy.decided_correct }} of {{ benchmark.policy.decided }} correct</dd>
+      </div>
+    </dl>
+  </section>
+  {% endif %}
+  {% if category_candidate %}
+  <section class="sn-card sn-card-body mb-4" aria-labelledby="category-candidate-title">
+    <h2 class="sn-section-heading mb-2" id="category-candidate-title">Staged category candidate</h2>
+    <p class="mb-1">{{ category_candidate.dataset_size }} reviewed examples ? {{ category_candidate.evaluation_method }}</p>
+    <p class="text-muted mb-0">Candidate accuracy {% if category_candidate.accuracy == None %}Not measured{% else %}{{ category_candidate.accuracy|floatformat:3 }}{% endif %}. The dashboard below shows the serving category model.</p>
+  </section>
+  {% endif %}
+  <h2 class="sn-section-heading mb-3">Toxicity category model</h2>
+
+  {% if not metrics %}
+  <div class="alert alert-warning text-center my-4 p-4 shadow-sm" style="border-radius: 8px;" role="alert">
+    <strong>Model performance metrics are currently unavailable.</strong><br />
+    <span class="text-muted">Train or retrain the model to generate performance metrics.</span>
+    {% if user.is_staff or can_retrain %}
+    <div class="mt-3">
+      <form method="post" action="{% url 'retrain_model' %}" class="d-inline" onsubmit="return confirm('Start training the model with existing verified feedback?');">
+        {% csrf_token %}
+        <button type="submit" class="sn-btn sn-btn-primary">
+          Train Model Now
+        </button>
+      </form>
+    </div>
+    {% endif %}
+  </div>
+  {% elif metrics.accuracy == None %}
+  <div class="alert alert-info shadow-sm mb-4" style="border-radius: 8px;" role="alert">
+    <h5 class="alert-heading font-weight-bold" style="font-size: 1.05rem;">Evaluation Metrics Unavailable</h5>
+    <p class="mb-1">{{ metrics.evaluation_reason|default:metrics.evaluation_method }}</p>
+    {% if metrics.insufficient_classes %}
+    <hr class="my-2" />
+    <small><strong>Categories requiring additional feedback:</strong>
+      {% for cls, count in metrics.insufficient_classes.items %}
+        <span class="badge badge-warning text-dark ml-1">{{ cls }}: {{ count }} sample{% if count != 1 %}s{% endif %} (need &ge; 2)</span>
+      {% endfor %}
+    </small>
+    {% endif %}
+  </div>
+  {% else %}
+  <div class="alert alert-success shadow-sm mb-4" style="border-radius: 8px;" role="alert">
+    <small class="font-weight-bold">&check; Model evaluated via {{ metrics.evaluation_method }}. Train set: {{ metrics.train_size }} samples, Test set: {{ metrics.test_size }} samples across {{ metrics.class_distribution|length }} classes.</small>
+  </div>
+  {% endif %}
+
+  <!-- Overall Metrics -->
+  <div class="metrics-section mb-4">
+    <h5 class="font-weight-bold text-dark mb-3">Overall Metrics</h5>
+    <div id="metrics-tiles" class="row">
+      <div class="col-md-3 col-sm-6 mb-3">
+        <div class="metric-tile">
+          <strong>Accuracy</strong>
+          <div class="metric-value">
+            {% if metrics and metrics.accuracy != None %}{{ metrics.accuracy|floatformat:3 }}{% else %}N/A{% endif %}
+          </div>
+        </div>
+      </div>
+      <div class="col-md-3 col-sm-6 mb-3">
+        <div class="metric-tile">
+          <strong>Precision</strong>
+          <div class="metric-value">
+            {% if metrics and metrics.precision != None %}{{ metrics.precision|floatformat:3 }}{% else %}N/A{% endif %}
+          </div>
+        </div>
+      </div>
+      <div class="col-md-3 col-sm-6 mb-3">
+        <div class="metric-tile">
+          <strong>Recall</strong>
+          <div class="metric-value">
+            {% if metrics and metrics.recall != None %}{{ metrics.recall|floatformat:3 }}{% else %}N/A{% endif %}
+          </div>
+        </div>
+      </div>
+      <div class="col-md-3 col-sm-6 mb-3">
+        <div class="metric-tile">
+          <strong>F1 Score</strong>
+          <div class="metric-value">
+            {% if metrics and metrics.f1 != None %}{{ metrics.f1|floatformat:3 }}{% else %}N/A{% endif %}
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Visualizations -->
+  <div class="chart-section mb-4">
+    <h5 class="font-weight-bold text-dark mb-3">Visualizations</h5>
+
+    <!-- Row 1: Confusion Matrix & PRF Bar Chart -->
+    <div class="row mb-3">
+      <div class="col-md-6 mb-3">
+        <div class="viz-card">
+          <h5>Confusion Matrix</h5>
+          <div id="confusionMatrixContainer" style="overflow-x: auto;">
+            <p class="text-muted text-center" id="cmEmptyMsg">
+              {% if metrics and metrics.accuracy == None %}
+                Evaluation data unavailable (insufficient samples per class for test split).
+              {% else %}
+                No confusion matrix data available.
+              {% endif %}
+            </p>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6 mb-3">
+        <div class="viz-card">
+          <h5>Precision, Recall &amp; F1 Scores</h5>
+          <div id="prfContainer" style="position: relative; height: 210px;">
+            <canvas id="prfBarChart"></canvas>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Row 2: ROC AUC & Cross Validation -->
+    <div class="row mb-3">
+      <div class="col-md-6 mb-3">
+        <div class="viz-card">
+          <h5>ROC AUC Score</h5>
+          <div id="rocContainer" style="position: relative; height: 210px;">
+            <canvas id="rocCurveChart"></canvas>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6 mb-3">
+        <div class="viz-card">
+          <h5>Cross Validation Accuracy</h5>
+          <div class="d-flex flex-column align-items-center justify-content-center" style="height: 190px;">
+            <div class="text-muted font-weight-bold" style="font-size: 0.95rem;">CV Accuracy</div>
+            <div style="font-size: 2rem; font-weight: bold; color: {% if metrics and metrics.cv_accuracy != None %}var(--sn-primary, #d32f2f){% else %}#6c757d{% endif %}; margin: 6px 0;">
+              {% if metrics and metrics.cv_accuracy != None %}{{ metrics.cv_accuracy|floatformat:3 }}{% else %}N/A{% endif %}
+            </div>
+            <small class="text-muted text-center">
+              {% if metrics and metrics.cv_method %}{{ metrics.cv_method }}{% elif metrics and metrics.accuracy == None %}Cross-validation requires &ge; 2 samples in every category.{% else %}Cross-validation was not evaluated.{% endif %}
+            </small>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Row 3: Class Distribution & Top Features -->
+    <div class="row mb-3">
+      <div class="col-md-6 mb-3">
+        <div class="viz-card">
+          <h5>Class Distribution</h5>
+          <div style="position: relative; height: 210px;">
+            <canvas id="classDistChart"></canvas>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6 mb-3">
+        <div class="viz-card">
+          <h5>Top Features by Class</h5>
+          <div id="topFeaturesContainer" style="max-height: 210px; overflow-y: auto;">
+            <p class="text-muted text-center" id="tfEmptyMsg">No top features data available.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+{% endblock %}
+
+{% block scripts %}
+{{ metrics|json_script:"category-metrics" }}
+<script>
+  const metrics = JSON.parse(document.getElementById("category-metrics").textContent);
+  if (metrics) {
+    // 1. Render Confusion Matrix as styled HTML table
+    if (metrics.confusion_matrix && metrics.confusion_matrix.length && metrics.class_distribution) {
+      const container = document.getElementById("confusionMatrixContainer");
+      const labels = Object.keys(metrics.class_distribution);
+      const cm = metrics.confusion_matrix;
+
+      const table = document.createElement("table");
+      table.className = "cm-table";
+      const heading = table.createTHead().insertRow();
+      for (const label of ["Actual / Predicted", ...labels]) {
+        const cell = document.createElement("th");
+        cell.scope = "col";
+        cell.textContent = label;
+        heading.append(cell);
+      }
+      const body = table.createTBody();
+      cm.forEach((row, i) => {
+        const tr = body.insertRow();
+        const cell = document.createElement("th");
+        cell.scope = "row";
+        cell.textContent = labels[i] || `Class ${i}`;
+        tr.append(cell);
+        row.forEach((value, j) => {
+          const score = tr.insertCell();
+          score.textContent = value;
+          if (value > 0 && i === j) score.className = "cm-cell-highlight";
+        });
+      });
+      container.replaceChildren(table);
+    }
+
+    // 2. Precision, Recall, F1 Bar Chart
+    const prfCanvas = document.getElementById("prfBarChart");
+    if (prfCanvas && typeof Chart !== "undefined") {
+      if (metrics.precision !== null && metrics.precision !== undefined) {
+        new Chart(prfCanvas.getContext("2d"), {
+          type: "bar",
+          data: {
+            labels: ["Precision", "Recall", "F1 Score"],
+            datasets: [
+              {
+                label: "Score",
+                data: [
+                  metrics.precision || 0,
+                  metrics.recall || 0,
+                  metrics.f1 || 0,
+                ],
+                backgroundColor: ["#2448dc", "#b56b18", "#65729a"],
+                borderRadius: 4,
+              },
+            ],
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: { legend: { display: false } },
+            scales: {
+              y: {
+                beginAtZero: true,
+                max: 1.0,
+                ticks: { stepSize: 0.2 }
+              }
+            },
+          },
+        });
+      } else {
+        const prfContainer = document.getElementById("prfContainer");
+        if (prfContainer) {
+          prfContainer.innerHTML = '<div class="d-flex align-items-center justify-content-center" style="height:220px;"><p class="text-muted text-center mb-0">Evaluation scores unavailable (requires &ge; 2 samples per category).</p></div>';
+        }
+      }
+    }
+
+    // 3. ROC AUC Score Bar Chart
+    const rocCanvas = document.getElementById("rocCurveChart");
+    if (rocCanvas && typeof Chart !== "undefined") {
+      if (metrics.roc_auc !== null && metrics.roc_auc !== undefined) {
+        new Chart(rocCanvas.getContext("2d"), {
+          type: "bar",
+          data: {
+            labels: ["ROC AUC"],
+            datasets: [
+              {
+                label: "ROC AUC Score",
+                data: [metrics.roc_auc],
+                backgroundColor: ["#2448dc"],
+                borderRadius: 4,
+                barThickness: 60,
+              },
+            ],
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: { legend: { display: false } },
+            scales: {
+              y: {
+                beginAtZero: true,
+                max: 1.0,
+                ticks: { stepSize: 0.2 }
+              }
+            },
+          },
+        });
+      } else {
+        const rocContainer = document.getElementById("rocContainer");
+        if (rocContainer) {
+          rocContainer.innerHTML = '<div class="d-flex align-items-center justify-content-center" style="height:220px;"><p class="text-muted text-center mb-0">ROC AUC score unavailable.</p></div>';
+        }
+      }
+    }
+
+    // 4. Class Distribution Pie Chart
+    const distCanvas = document.getElementById("classDistChart");
+    if (distCanvas && metrics.class_distribution && typeof Chart !== "undefined") {
+      const distLabels = Object.keys(metrics.class_distribution);
+      const distData = Object.values(metrics.class_distribution);
+      new Chart(distCanvas.getContext("2d"), {
+        type: "doughnut",
+        data: {
+          labels: distLabels,
+          datasets: [
+            {
+              label: "Samples",
+              data: distData,
+              backgroundColor: [
+                "#d32f2f",
+                "#ff9800",
+                "#5269a6",
+                "#17a2b8",
+                "#9c27b0",
+                "#20c997",
+              ],
+            },
+          ],
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: {
+              position: "right",
+              labels: { boxWidth: 14, font: { size: 11 } }
+            }
+          }
+        },
+      });
+    }
+
+    // 5. Top Features list by class
+    if (metrics.top_features && Object.keys(metrics.top_features).length) {
+      const tfContainer = document.getElementById("topFeaturesContainer");
+      if (tfContainer) {
+        tfContainer.replaceChildren();
+        for (const [label, words] of Object.entries(metrics.top_features)) {
+          const group = document.createElement("div");
+          group.className = "feature-class-group";
+          const title = document.createElement("div");
+          title.className = "feature-class-title";
+          title.textContent = label;
+          group.append(title);
+          for (const word of Array.isArray(words) ? words : []) {
+            const item = document.createElement("span");
+            item.className = "feature-badge";
+            item.textContent = word;
+            group.append(item);
+          }
+          tfContainer.append(group);
+        }
+      }
+    }
+  }
+</script>
+{% endblock %}

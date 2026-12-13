@@ -1,0 +1,49 @@
+<article class="sn-comment">
+  <button class="sn-comment-select" type="button" aria-pressed="false" aria-controls="review-selection" hidden>
+    <span class="sn-comment-meta">
+      <strong>{{ comment.author }}</strong>
+      <time datetime="{{ comment.published_at|date:'c' }}">{{ comment.published_at|date:'M j, H:i' }}</time>
+    </span>
+    <span class="sn-comment-excerpt" dir="auto">{{ comment.text }}</span>
+  </button>
+  <details class="sn-comment-detail">
+    <summary>{{ comment.author }} &middot; {{ comment.published_at|date:'M j, H:i' }}</summary>
+    <div class="sn-review-content">
+      <p class="sn-comment-text" dir="auto">{{ comment.text }}</p>
+      <div class="sn-comment-meta">
+        <strong>{{ comment.author }}</strong>
+        <time datetime="{{ comment.published_at|date:'c' }}">{{ comment.published_at|date:'M j, Y, H:i' }}</time>
+        {% if comment.language %}<span>{{ comment.language }}</span>{% endif %}
+        {% if comment.like_count %}<span>{{ comment.like_count }} like{{ comment.like_count|pluralize }}</span>{% endif %}
+      </div>
+      <div class="sn-comment-evidence">
+        <span class="sn-badge sn-badge-{% if comment.moderation_status == 'deleted' %}deleted{% elif comment.moderation_status == 'kept' %}neutral{% else %}review{% endif %}">{{ comment.get_moderation_status_display }}</span>
+        {% if comment.model_disagreement %}<span class="sn-badge sn-badge-review">Models disagree</span>{% endif %}
+      </div>
+      {% if comment.bert_score != None or comment.domain_score != None %}
+      <dl class="sn-review-scores">
+        {% if comment.bert_score != None %}<div><dt>BERT</dt><dd>{% widthratio comment.bert_score 1 100 %}%</dd></div>{% endif %}
+        {% if comment.domain_score != None %}<div><dt>SafeNet</dt><dd>{% widthratio comment.domain_score 1 100 %}%</dd></div>{% endif %}
+      </dl>
+      {% endif %}
+      <details class="sn-classification-meta">
+        <summary>AI Classification <span class="sn-badge sn-badge-{{ comment.classification }}">{{ comment.get_classification_display }}</span></summary>
+        <div class="sn-classification-details">
+          {% if comment.classification_category %}<strong>{{ comment.classification_category }}</strong>{% endif %}
+          {% if comment.classification_reason %}<p>{{ comment.classification_reason }}</p>{% endif %}
+          <small>Comment ID <code>{{ comment.comment_id }}</code></small>
+        </div>
+      </details>
+      {% if tab.key != 'deleted' %}
+      <div class="sn-review-actions">
+        {% if tab.key == 'review' %}
+        <button type="button" class="sn-btn sn-btn-outline" data-toggle="modal"
+          data-target="#neutralModal" data-comment-id="{{ comment.comment_id }}" data-comment-text="{{ comment.text }}">Mark neutral</button>
+        {% endif %}
+        <button type="button" class="sn-btn sn-btn-primary" data-toggle="modal"
+          data-target="#reclassifyModal" data-comment-id="{{ comment.comment_id }}" data-comment-text="{{ comment.text }}">{% if tab.key == 'review' %}Flag as toxic{% else %}Review removal{% endif %}</button>
+      </div>
+      {% endif %}
+    </div>
+  </details>
+</article>

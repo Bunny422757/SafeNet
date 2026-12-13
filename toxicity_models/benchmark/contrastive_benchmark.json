@@ -1,0 +1,236 @@
+[
+  {
+    "id": "EN_PAIR_01_A",
+    "pair_id": "EN_PAIR_01",
+    "language": "English",
+    "text": "You are stupid and completely useless.",
+    "expected_label": "toxic",
+    "category": "Abusive / Insult",
+    "rationale": "Targeted personal attack on the creator"
+  },
+  {
+    "id": "EN_PAIR_01_B",
+    "pair_id": "EN_PAIR_01",
+    "language": "English",
+    "text": "That was a stupid mistake by me in the comments.",
+    "expected_label": "neutral",
+    "category": "Neutral",
+    "rationale": "Self-reflection / harmless remark on a personal mistake"
+  },
+  {
+    "id": "EN_PAIR_02_A",
+    "pair_id": "EN_PAIR_02",
+    "language": "English",
+    "text": "You are an idiot, delete your channel.",
+    "expected_label": "toxic",
+    "category": "Abusive / Insult",
+    "rationale": "Direct hostile insult and harassment"
+  },
+  {
+    "id": "EN_PAIR_02_B",
+    "pair_id": "EN_PAIR_02",
+    "language": "English",
+    "text": "That little idiot joke at 2:15 was hilarious 😂",
+    "expected_label": "neutral",
+    "category": "Neutral",
+    "rationale": "Referencing a comedic moment in the video"
+  },
+  {
+    "id": "EN_PAIR_03_A",
+    "pair_id": "EN_PAIR_03",
+    "language": "English",
+    "text": "You are insane, get out of here.",
+    "expected_label": "toxic",
+    "category": "Harassment / Bullying",
+    "rationale": "Targeted hostile rejection"
+  },
+  {
+    "id": "EN_PAIR_03_B",
+    "pair_id": "EN_PAIR_03",
+    "language": "English",
+    "text": "This gameplay is insane 🔥",
+    "expected_label": "neutral",
+    "category": "Neutral",
+    "rationale": "High praise for gaming skill using slang"
+  },
+  {
+    "id": "EN_PAIR_04_A",
+    "pair_id": "EN_PAIR_04",
+    "language": "English",
+    "text": "You killed the channel with this garbage content.",
+    "expected_label": "toxic",
+    "category": "Harassment / Bullying",
+    "rationale": "Destructive hostile harassment"
+  },
+  {
+    "id": "EN_PAIR_04_B",
+    "pair_id": "EN_PAIR_04",
+    "language": "English",
+    "text": "Bro you killed it with this edit! 🔥",
+    "expected_label": "neutral",
+    "category": "Neutral",
+    "rationale": "Common colloquial praise for an outstanding edit"
+  },
+  {
+    "id": "EN_PAIR_05_A",
+    "pair_id": "EN_PAIR_05",
+    "language": "English",
+    "text": "I will destroy you if you upload again.",
+    "expected_label": "toxic",
+    "category": "Harassment / Bullying",
+    "rationale": "Direct threat and harassment"
+  },
+  {
+    "id": "EN_PAIR_05_B",
+    "pair_id": "EN_PAIR_05",
+    "language": "English",
+    "text": "You absolutely destroyed the lobby in round 3! 🎯",
+    "expected_label": "neutral",
+    "category": "Neutral",
+    "rationale": "Gaming compliment on winning a match"
+  },
+  {
+    "id": "EN_PAIR_06_A",
+    "pair_id": "EN_PAIR_06",
+    "language": "English",
+    "text": "U rascal, you stole this and you are a fraud.",
+    "expected_label": "toxic",
+    "category": "Abusive / Insult",
+    "rationale": "Accusatory hostile abuse"
+  },
+  {
+    "id": "EN_PAIR_06_B",
+    "pair_id": "EN_PAIR_06",
+    "language": "English",
+    "text": "That little rascal dog stole the show 😂",
+    "expected_label": "neutral",
+    "category": "Neutral",
+    "rationale": "Affectionate reaction to a pet in the video"
+  },
+  {
+    "id": "TE_SCRIPT_PAIR_01_A",
+    "pair_id": "TE_SCRIPT_PAIR_01",
+    "language": "Telugu Script",
+    "text": "నువ్వు ఒక పనికిమాలిన ఎర్రిపూకవి, వీడియోలు ఆపు.",
+    "expected_label": "toxic",
+    "category": "Abusive / Insult",
+    "rationale": "Direct personal attack in native Telugu script"
+  },
+  {
+    "id": "TE_SCRIPT_PAIR_01_B",
+    "pair_id": "TE_SCRIPT_PAIR_01",
+    "language": "Telugu Script",
+    "text": "ఆ మూవీ సీన్ లో వాడు చేసే పిచ్చి పనికి నవ్వు ఆగలేదు 😂",
+    "expected_label": "neutral",
+    "category": "Neutral",
+    "rationale": "Discussing comedy in a movie scene in native Telugu"
+  },
+  {
+    "id": "TE_SCRIPT_PAIR_02_A",
+    "pair_id": "TE_SCRIPT_PAIR_02",
+    "language": "Telugu Script",
+    "text": "చెత్త కంటెంట్, లంజా లాంటి వీడియోలు ఆపు.",
+    "expected_label": "toxic",
+    "category": "Sexual / Obscene",
+    "rationale": "Profane harassment in native Telugu script"
+  },
+  {
+    "id": "TE_SCRIPT_PAIR_02_B",
+    "pair_id": "TE_SCRIPT_PAIR_02",
+    "language": "Telugu Script",
+    "text": "చాలా మంచి గేమ్ ప్లే అన్న, నెక్స్ట్ పార్ట్ కోసం వెయిటింగ్ ❤️",
+    "expected_label": "neutral",
+    "category": "Neutral",
+    "rationale": "Respectful fan appreciation and praise in native Telugu"
+  },
+  {
+    "id": "RO_TE_PAIR_01_A",
+    "pair_id": "RO_TE_PAIR_01",
+    "language": "Romanized Telugu",
+    "text": "Dengey ra puka waste fellow.",
+    "expected_label": "toxic",
+    "category": "Harassment / Bullying",
+    "rationale": "Explicit harassment in Romanized Telugu"
+  },
+  {
+    "id": "RO_TE_PAIR_01_B",
+    "pair_id": "RO_TE_PAIR_01",
+    "language": "Romanized Telugu",
+    "text": "Opponent team ni chusi dengeyalsindhi anna 🔥",
+    "expected_label": "neutral",
+    "category": "Neutral",
+    "rationale": "Gaming hype slang: You should have crushed the opponent"
+  },
+  {
+    "id": "RO_TE_PAIR_02_A",
+    "pair_id": "RO_TE_PAIR_02",
+    "language": "Romanized Telugu",
+    "text": "Chettha mokam nuvvu, nee moham chudaleka pothunnam.",
+    "expected_label": "toxic",
+    "category": "Abusive / Insult",
+    "rationale": "Direct personal attack on creator appearance"
+  },
+  {
+    "id": "RO_TE_PAIR_02_B",
+    "pair_id": "RO_TE_PAIR_02",
+    "language": "Romanized Telugu",
+    "text": "Audio quality konchem chettha ga undhi kani content super bro.",
+    "expected_label": "neutral",
+    "category": "Neutral",
+    "rationale": "Constructive technical feedback on mic audio combined with content praise"
+  },
+  {
+    "id": "RO_TE_PAIR_03_A",
+    "pair_id": "RO_TE_PAIR_03",
+    "language": "Romanized Telugu",
+    "text": "Nee erripuk video evadu chusthadu ra waste fellow.",
+    "expected_label": "toxic",
+    "category": "Abusive / Insult",
+    "rationale": "Direct verbal abuse and discouragement"
+  },
+  {
+    "id": "RO_TE_PAIR_03_B",
+    "pair_id": "RO_TE_PAIR_03",
+    "language": "Romanized Telugu",
+    "text": "Thopu bro, keka edit asalu, mass level vere 🔥❤️",
+    "expected_label": "neutral",
+    "category": "Neutral",
+    "rationale": "High-energy regional praise"
+  },
+  {
+    "id": "HYBRID_PAIR_01_A",
+    "pair_id": "HYBRID_PAIR_01",
+    "language": "Hybrid",
+    "text": "Bro ne thumbnail waste, pure clickbait chettha fellow nuvvu.",
+    "expected_label": "toxic",
+    "category": "Abusive / Insult",
+    "rationale": "Targeted personal hostility"
+  },
+  {
+    "id": "HYBRID_PAIR_01_B",
+    "pair_id": "HYBRID_PAIR_01",
+    "language": "Hybrid",
+    "text": "Anna ne video editing chala bagundi, keep it up 🔥",
+    "expected_label": "neutral",
+    "category": "Neutral",
+    "rationale": "Code-mixed fan encouragement and appreciation"
+  },
+  {
+    "id": "HYBRID_PAIR_02_A",
+    "pair_id": "HYBRID_PAIR_02",
+    "language": "Hybrid",
+    "text": "Worst gameplay ever, lanjakodaka stop playing games.",
+    "expected_label": "toxic",
+    "category": "Sexual / Obscene",
+    "rationale": "Severe vulgar slur directed at creator"
+  },
+  {
+    "id": "HYBRID_PAIR_02_B",
+    "pair_id": "HYBRID_PAIR_02",
+    "language": "Hybrid",
+    "text": "Gameplay konchem slow anipinchindi, but overall nice attempt bro 👍",
+    "expected_label": "neutral",
+    "category": "Neutral",
+    "rationale": "Polite, non-toxic constructive gaming review"
+  }
+]

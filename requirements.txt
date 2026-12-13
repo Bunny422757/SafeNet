@@ -1,0 +1,22 @@
+# Verified with CPython 3.13 on Windows x64.
+certifi==2026.11.20
+Django==5.2.20
+filelock==4.5.3
+google-api-python-client==2.199.0
+google-auth-httplib2==0.4.2
+google-auth-oauthlib==1.4.1
+google-auth==2.57.0
+httplib2==0.32.0
+joblib==1.5.3
+numpy==2.5.2
+oauthlib==4.0.1
+pandas==3.0.5
+pyasn1==0.6.5
+requests==2.34.2
+safetensors==0.8.0
+scikit-learn==1.9.0
+scipy==1.18.1
+torch==2.13.0
+transformers==5.15.1
+truststore==0.10.4
+urllib3==2.8.0

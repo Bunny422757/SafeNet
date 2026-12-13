@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+
+{% block title %}Sign In | SafeNet AI{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center my-4">
+  <div class="col-md-5 col-lg-4">
+    <div class="sn-card shadow-sm border-0" style="border-radius: var(--sn-radius-lg, 12px);">
+      <div class="sn-card-body p-4">
+        <div class="text-center mb-4">
+          <span class="sn-brand-text d-block mb-2">SafeNet AI</span>
+          <h4 class="font-weight-bold mb-1" style="color: var(--sn-primary, #d32f2f);">Welcome Back</h4>
+          <p class="text-muted small mb-0">Sign in to your SafeNet AI creator dashboard</p>
+        </div>
+
+        <form method="post">
+          {% csrf_token %}
+          {% if form.non_field_errors %}
+            <div class="alert alert-danger py-2 small" role="alert">
+              {% for error in form.non_field_errors %}
+                <div>{{ error }}</div>
+              {% endfor %}
+            </div>
+          {% endif %}
+
+          <div class="form-group mb-3">
+            <label for="id_username" class="small font-weight-bold text-dark">Username</label>
+            <input type="text" name="username" autofocus maxlength="150" required id="id_username" class="form-control" />
+          </div>
+
+          <div class="form-group mb-4">
+            <label for="id_password" class="small font-weight-bold text-dark">Password</label>
+            <input type="password" name="password" required id="id_password" class="form-control" />
+          </div>
+
+          <button class="sn-btn sn-btn-primary sn-btn-block py-2 font-weight-bold" type="submit">
+            Sign In
+          </button>
+        </form>
+
+        <hr class="my-4" />
+        <div class="text-center small text-muted">
+          New creator? <a href="{% url 'register' %}" class="font-weight-bold" style="color: var(--sn-primary, #d32f2f);">Create account &rarr;</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

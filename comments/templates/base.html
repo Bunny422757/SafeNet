@@ -1,0 +1,263 @@
+{% load static %}
+{% with page=request.resolver_match.url_name %}
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{% block title %}SafeNet AI{% endblock %}</title>
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap@4.5.2/dist/css/bootstrap.min.css" integrity="sha384-JcKb8q3iqJ61gNV9KGb8thSsNjpSL0n8PARn9HuZOnIxN0hoP+VmmDGMN5t9UJ0Z" crossorigin="anonymous"
+    />
+    <link rel="stylesheet" href="{% static 'comments/css/safenet.css' %}" />
+    {% block head %}{% endblock %}
+  </head>
+  <body{% if user.is_authenticated %} class="sn-signed-in"{% endif %}>
+    <a class="sn-skip-link" href="#main-content">Skip to content</a>
+    <nav class="sn-navbar navbar navbar-expand-lg navbar-light" aria-label="Main navigation">
+      <div class="container sn-container sn-nav-inner d-flex align-items-center justify-content-between flex-wrap">
+        <!-- Brand -->
+        <a class="sn-brand" href="/" aria-label="SafeNet home">
+          <span class="sn-brand-text">safenet<span>.</span></span>
+        </a>
+
+        <!-- Mobile Toggle -->
+        <button
+          class="navbar-toggler navbar-light d-lg-none"
+          type="button"
+          data-toggle="collapse"
+          data-target="#mainNavbar"
+          aria-controls="mainNavbar"
+          aria-expanded="false"
+          aria-label="Toggle navigation"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <!-- Nav Links -->
+        <div class="collapse navbar-collapse justify-content-end" id="mainNavbar">
+          <div class="sn-nav-items">
+            <!-- Primary Navigation -->
+            {% if user.is_authenticated %}
+            <a href="/" class="sn-nav-link{% if page == 'home' %} active{% endif %}"{% if page == 'home' %} aria-current="page"{% endif %}>Overview</a>
+            <a href="{% url 'dashboard' %}" class="sn-nav-link{% if page == 'dashboard' or page == 'dashboard_video' %} active{% endif %}"{% if page == 'dashboard' or page == 'dashboard_video' %} aria-current="page"{% endif %}>Moderation<span class="sr-only"> dashboard</span></a>
+            <a href="{% url 'log_analytics' %}" class="sn-nav-link{% if page == 'log_analytics' %} active{% endif %}"{% if page == 'log_analytics' %} aria-current="page"{% endif %}>Analytics</a>
+            <a href="{% url 'model_performance' %}" class="sn-nav-link{% if page == 'model_performance' %} active{% endif %}"{% if page == 'model_performance' %} aria-current="page"{% endif %}>Models</a>
+            <a href="{% url 'oauth_connect' %}" class="sn-nav-link{% if page == 'oauth_connect' %} active{% endif %}"{% if page == 'oauth_connect' %} aria-current="page"{% endif %}>Channel</a>
+            {% endif %}
+          </div>
+          <div class="sn-nav-account">
+            {% if user.is_staff %}
+            <button class="sn-btn sn-btn-outline sn-btn-sm" id="navAddVideo" type="button">Add video</button>
+            <a href="/admin/" class="sn-nav-link">Admin</a>
+            {% endif %}
+            {% if user.is_authenticated %}
+            <form method="post" action="{% url 'logout' %}" class="mb-0">
+              {% csrf_token %}
+              <button class="sn-nav-link sn-nav-signout" type="submit">Sign out</button>
+            </form>
+            {% else %}
+            <a href="{% url 'login' %}" class="sn-btn sn-btn-outline sn-btn-sm">Sign in</a>
+            <a href="{% url 'register' %}" class="sn-btn sn-btn-primary sn-btn-sm">Sign up</a>
+            {% endif %}
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <main class="container sn-container sn-main" id="main-content">
+      {% if messages %}
+        {% for message in messages %}
+          <div class="alert alert-{% if message.tags == 'error' %}danger{% elif message.tags %}{{ message.tags }}{% else %}info{% endif %} alert-dismissible fade show" role="alert">
+            {{ message }}
+            <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+              <span aria-hidden="true">&times;</span>
+            </button>
+          </div>
+        {% endfor %}
+      {% endif %}
+      {% block content %}{% endblock %}
+    </main>
+
+    <script src="https://code.jquery.com/jquery-3.5.1.min.js" integrity="sha384-ZvpUoO/+PpLXR1lu4jmpXWu80pZlYUAfxl5NsBMWOEPSjUn/6Z/hRTt8+pR6L4N2" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.5.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-LtrjvnR4Twt/qOuYxE721u19sVFLVSA4hf/rRt6PrZTmiPltdZcI7q7PXQBYTKyf" crossorigin="anonymous"></script>
+    {% if user.is_staff %}
+    <!-- Add Video modal -->
+    <div
+      class="modal fade"
+      id="addVideoModal"
+      tabindex="-1"
+      role="dialog"
+      aria-labelledby="addVideoModalLabel"
+      aria-hidden="true"
+    >
+      <div class="modal-dialog" role="document">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title" id="addVideoModalLabel">
+              Add Channel Video
+            </h5>
+            <button
+              type="button"
+              class="close"
+              data-dismiss="modal"
+              aria-label="Close"
+            >
+              <span aria-hidden="true">&times;</span>
+            </button>
+          </div>
+          <div class="modal-body">
+            <form id="addVideoForm">
+              {% csrf_token %}
+              <div class="form-group">
+                <label for="videoIdInput">Video ID</label>
+                <input
+                  type="text"
+                  class="form-control"
+                  id="videoIdInput"
+                  name="video_id"
+                  required
+                />
+              </div>
+              <div class="form-group">
+                <label for="videoLinkInput">Video Link (optional)</label>
+                <input
+                  type="text"
+                  class="form-control"
+                  id="videoLinkInput"
+                  name="link"
+                />
+              </div>
+              <div class="form-group">
+                <label for="videoNameInput">Video Name (optional)</label>
+                <input
+                  type="text"
+                  class="form-control"
+                  id="videoNameInput"
+                  name="name"
+                />
+              </div>
+            </form>
+            <div id="addVideoAlert" class="alert d-none" role="alert"></div>
+          </div>
+          <div class="modal-footer">
+            <button
+              type="button"
+              class="btn btn-secondary"
+              data-dismiss="modal"
+            >
+              Close
+            </button>
+            <button type="button" id="addVideoSubmit" class="sn-btn sn-btn-primary">
+              Add Video
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    {% endif %}
+    <script>
+      // Helper to get CSRF token from cookie (Django default)
+      function getCookie(name) {
+        let cookieValue = null;
+        if (document.cookie && document.cookie !== "") {
+          const cookies = document.cookie.split(";");
+          for (let i = 0; i < cookies.length; i++) {
+            const cookie = cookies[i].trim();
+            if (cookie.substring(0, name.length + 1) === name + "=") {
+              cookieValue = decodeURIComponent(
+                cookie.substring(name.length + 1)
+              );
+              break;
+            }
+          }
+        }
+        return cookieValue;
+      }
+
+      (function () {
+        const navAdd = document.getElementById("navAddVideo");
+        const addModal = $("#addVideoModal");
+        const submitBtn = document.getElementById("addVideoSubmit");
+        const alertBox = document.getElementById("addVideoAlert");
+
+        navAdd &&
+          navAdd.addEventListener("click", function () {
+            addModal.modal("show");
+          });
+
+        submitBtn &&
+          submitBtn.addEventListener("click", function () {
+            const video_id = document
+              .getElementById("videoIdInput")
+              .value.trim();
+            const link = document.getElementById("videoLinkInput").value.trim();
+            const name = document.getElementById("videoNameInput").value.trim();
+            if (!video_id) {
+              alertBox.className = "alert alert-danger";
+              alertBox.textContent = "Video ID is required";
+              alertBox.classList.remove("d-none");
+              return;
+            }
+            const data = new URLSearchParams();
+            data.append("video_id", video_id);
+            data.append("link", link);
+            data.append("name", name);
+
+            fetch('{% url "add_video" %}', {
+              method: "POST",
+              headers: {
+                "X-CSRFToken": getCookie("csrftoken"),
+                "Content-Type": "application/x-www-form-urlencoded",
+              },
+              body: data.toString(),
+            })
+              .then((response) => {
+                if (!response.ok) {
+                  return response.text().then((text) => {
+                    throw new Error(text || response.statusText);
+                  });
+                }
+                const ct = response.headers.get("content-type") || "";
+                if (ct.includes("application/json")) {
+                  return response.json();
+                }
+                return response.text().then((text) => {
+                  try {
+                    return JSON.parse(text);
+                  } catch (e) {
+                    throw new Error(text || "Non-JSON response from server");
+                  }
+                });
+              })
+              .then((j) => {
+                if (j && j.success) {
+                  alertBox.className = "alert alert-success";
+                  alertBox.textContent = "Video added — reload to see tiles.";
+                  alertBox.classList.remove("d-none");
+                  setTimeout(() => location.reload(), 700);
+                } else {
+                  alertBox.className = "alert alert-danger";
+                  alertBox.textContent =
+                    (j && j.error) || "Failed to add video";
+                  alertBox.classList.remove("d-none");
+                }
+              })
+              .catch((err) => {
+                let msg = "" + (err && err.message ? err.message : err);
+                msg = msg.replace(/<[^>]*>/g, "");
+                alertBox.className = "alert alert-danger";
+                alertBox.textContent =
+                  msg || "An error occurred while adding the video";
+                alertBox.classList.remove("d-none");
+              });
+          });
+      })();
+    </script>
+
+    {% block scripts %}{% endblock %}
+  </body>
+</html>
+{% endwith %}

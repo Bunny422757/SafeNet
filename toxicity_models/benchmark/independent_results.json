@@ -1,0 +1,4151 @@
+{
+  "dataset": {
+    "seed": 437,
+    "civil_revision": "f2970eb3a55777454c94069077cc8d9b5866312d",
+    "civil_license": "CC0-1.0",
+    "civil_split_offsets": [
+      [
+        "test",
+        1200
+      ],
+      [
+        "test",
+        2800
+      ],
+      [
+        "test",
+        10100
+      ],
+      [
+        "test",
+        12900
+      ],
+      [
+        "test",
+        29000
+      ],
+      [
+        "test",
+        54300
+      ],
+      [
+        "test",
+        60600
+      ],
+      [
+        "test",
+        87700
+      ],
+      [
+        "validation",
+        25700
+      ],
+      [
+        "validation",
+        45600
+      ],
+      [
+        "validation",
+        64100
+      ],
+      [
+        "validation",
+        75600
+      ],
+      [
+        "validation",
+        77700
+      ],
+      [
+        "train",
+        33300
+      ],
+      [
+        "train",
+        34300
+      ],
+      [
+        "train",
+        66700
+      ],
+      [
+        "train",
+        126300
+      ],
+      [
+        "train",
+        330500
+      ],
+      [
+        "train",
+        381900
+      ],
+      [
+        "train",
+        564400
+      ],
+      [
+        "train",
+        820200
+      ],
+      [
+        "train",
+        834600
+      ],
+      [
+        "train",
+        890300
+      ],
+      [
+        "train",
+        1034200
+      ],
+      [
+        "train",
+        1156400
+      ],
+      [
+        "train",
+        1228700
+      ],
+      [
+        "train",
+        1382700
+      ],
+      [
+        "train",
+        1394400
+      ],
+      [
+        "train",
+        1554100
+      ]
+    ],
+    "civil_removed": {
+      "exact_duplicate": 5,
+      "near_duplicate": 2
+    },
+    "civil_counts": {
+      "test": {
+        "0": 734,
+        "1": 66
+      },
+      "validation": {
+        "0": 454,
+        "1": 45
+      },
+      "train": {
+        "0": 1446,
+        "1": 148
+      }
+    },
+    "telugu_revision": "752da0b4d8c4f38c5aa77c8334c450f21ad45a60",
+    "telugu_license": "CC-BY-4.0",
+    "telugu_source_sha256": "ff31ddc6e283db0a946a76f06d5fde3d9d1a80d2947efa5700a2ca0e72a3a7ef",
+    "telugu_removed": {
+      "exact_duplicate": 0,
+      "near_duplicate": 0
+    },
+    "telugu_counts": {
+      "1": 76,
+      "0": 250
+    },
+    "telugu_scope": "Case-control hate-speech proxy. Negative label means no annotated hate speech."
+  },
+  "checkpoint": "8fe5526e9c6b69cf1a615104a2ad037fb266c670",
+  "active_model": "Current adapted BERT",
+  "trial_selected_on_validation": "Civil Comments frozen BERT",
+  "metrics": {
+    "Civil Comments English": {
+      "Original BERT": {
+        "samples": 800,
+        "threshold": 0.45,
+        "accuracy": 0.8575,
+        "precision": 0.3208955223880597,
+        "recall": 0.6515151515151515,
+        "macro_f1": 0.6742857142857143,
+        "weighted_f1": 0.8782642857142858,
+        "per_class": {
+          "neutral": {
+            "precision": 0.9654654654654654,
+            "recall": 0.8760217983651226,
+            "f1": 0.9185714285714286,
+            "support": 734
+          },
+          "toxic": {
+            "precision": 0.3208955223880597,
+            "recall": 0.6515151515151515,
+            "f1": 0.43,
+            "support": 66
+          }
+        },
+        "confusion_matrix": [
+          [
+            643,
+            91
+          ],
+          [
+            23,
+            43
+          ]
+        ],
+        "false_positive_rate": 0.12397820163487738,
+        "false_negative_rate": 0.3484848484848485,
+        "roc_auc": 0.8416109322103873,
+        "pr_auc_average_precision": 0.3713538446874947,
+        "brier_score": 0.1174067600390948,
+        "expected_calibration_error": 0.1103124426022987,
+        "calibration_bins": [
+          {
+            "lower": 0.0,
+            "count": 580,
+            "mean_score": 0.017726905156199915,
+            "observed_toxicity": 0.02413793103448276
+          },
+          {
+            "lower": 0.1,
+            "count": 46,
+            "mean_score": 0.14336018377672072,
+            "observed_toxicity": 0.08695652173913043
+          },
+          {
+            "lower": 0.2,
+            "count": 22,
+            "mean_score": 0.2436446791345423,
+            "observed_toxicity": 0.13636363636363635
+          },
+          {
+            "lower": 0.3,
+            "count": 15,
+            "mean_score": 0.3496398707230886,
+            "observed_toxicity": 0.13333333333333333
+          },
+          {
+            "lower": 0.4,
+            "count": 8,
+            "mean_score": 0.4578760825097561,
+            "observed_toxicity": 0.0
+          },
+          {
+            "lower": 0.5,
+            "count": 5,
+            "mean_score": 0.568936038017273,
+            "observed_toxicity": 0.2
+          },
+          {
+            "lower": 0.6,
+            "count": 6,
+            "mean_score": 0.6695798834164938,
+            "observed_toxicity": 0.16666666666666666
+          },
+          {
+            "lower": 0.7,
+            "count": 21,
+            "mean_score": 0.7635908268746876,
+            "observed_toxicity": 0.3333333333333333
+          },
+          {
+            "lower": 0.8,
+            "count": 14,
+            "mean_score": 0.8660408897059304,
+            "observed_toxicity": 0.21428571428571427
+          },
+          {
+            "lower": 0.9,
+            "count": 83,
+            "mean_score": 0.9716513451323452,
+            "observed_toxicity": 0.37349397590361444
+          }
+        ]
+      },
+      "Current adapted BERT": {
+        "samples": 800,
+        "threshold": 0.5,
+        "accuracy": 0.85875,
+        "precision": 0.3233082706766917,
+        "recall": 0.6515151515151515,
+        "macro_f1": 0.6757520651078375,
+        "weighted_f1": 0.8791507681160979,
+        "per_class": {
+          "neutral": {
+            "precision": 0.9655172413793104,
+            "recall": 0.8773841961852861,
+            "f1": 0.9193433261955746,
+            "support": 734
+          },
+          "toxic": {
+            "precision": 0.3233082706766917,
+            "recall": 0.6515151515151515,
+            "f1": 0.4321608040201005,
+            "support": 66
+          }
+        },
+        "confusion_matrix": [
+          [
+            644,
+            90
+          ],
+          [
+            23,
+            43
+          ]
+        ],
+        "false_positive_rate": 0.1226158038147139,
+        "false_negative_rate": 0.3484848484848485,
+        "roc_auc": 0.8042069193295351,
+        "pr_auc_average_precision": 0.36892489277951385,
+        "brier_score": 0.10927934123660357,
+        "expected_calibration_error": 0.12704745484960292,
+        "calibration_bins": [
+          {
+            "lower": 0.0,
+            "count": 468,
+            "mean_score": 0.038534527521379015,
+            "observed_toxicity": 0.029914529914529916
+          },
+          {
+            "lower": 0.1,
+            "count": 101,
+            "mean_score": 0.14269884382901926,
+            "observed_toxicity": 0.06930693069306931
+          },
+          {
+            "lower": 0.2,
+            "count": 49,
+            "mean_score": 0.24359942045030594,
+            "observed_toxicity": 0.0
+          },
+          {
+            "lower": 0.3,
+            "count": 23,
+            "mean_score": 0.3419947718489958,
+            "observed_toxicity": 0.0
+          },
+          {
+            "lower": 0.4,
+            "count": 26,
+            "mean_score": 0.4520896044917266,
+            "observed_toxicity": 0.07692307692307693
+          },
+          {
+            "lower": 0.5,
+            "count": 21,
+            "mean_score": 0.5421629225374915,
+            "observed_toxicity": 0.23809523809523808
+          },
+          {
+            "lower": 0.6,
+            "count": 16,
+            "mean_score": 0.6457815163510607,
+            "observed_toxicity": 0.125
+          },
+          {
+            "lower": 0.7,
+            "count": 31,
+            "mean_score": 0.7521088959321218,
+            "observed_toxicity": 0.25806451612903225
+          },
+          {
+            "lower": 0.8,
+            "count": 32,
+            "mean_score": 0.8512439390191732,
+            "observed_toxicity": 0.4375
+          },
+          {
+            "lower": 0.9,
+            "count": 33,
+            "mean_score": 0.95034949224714,
+            "observed_toxicity": 0.42424242424242425
+          }
+        ]
+      },
+      "Civil Comments lexical": {
+        "samples": 800,
+        "threshold": 0.18,
+        "accuracy": 0.875,
+        "precision": 0.3111111111111111,
+        "recall": 0.42424242424242425,
+        "macro_f1": 0.6448611407060161,
+        "weighted_f1": 0.8835766034519498,
+        "per_class": {
+          "neutral": {
+            "precision": 0.9464788732394366,
+            "recall": 0.9155313351498637,
+            "f1": 0.9307479224376731,
+            "support": 734
+          },
+          "toxic": {
+            "precision": 0.3111111111111111,
+            "recall": 0.42424242424242425,
+            "f1": 0.358974358974359,
+            "support": 66
+          }
+        },
+        "confusion_matrix": [
+          [
+            672,
+            62
+          ],
+          [
+            38,
+            28
+          ]
+        ],
+        "false_positive_rate": 0.08446866485013624,
+        "false_negative_rate": 0.5757575757575758,
+        "roc_auc": 0.793576087854017,
+        "pr_auc_average_precision": 0.35031615097710583,
+        "brier_score": 0.06497791510988747,
+        "expected_calibration_error": 0.017620145029317438,
+        "calibration_bins": [
+          {
+            "lower": 0.0,
+            "count": 580,
+            "mean_score": 0.04631166953530337,
+            "observed_toxicity": 0.03793103448275862
+          },
+          {
+            "lower": 0.1,
+            "count": 142,
+            "mean_score": 0.13862881958249218,
+            "observed_toxicity": 0.11267605633802817
+          },
+          {
+            "lower": 0.2,
+            "count": 40,
+            "mean_score": 0.23849376373133646,
+            "observed_toxicity": 0.275
+          },
+          {
+            "lower": 0.3,
+            "count": 17,
+            "mean_score": 0.3369440107217341,
+            "observed_toxicity": 0.4117647058823529
+          },
+          {
+            "lower": 0.4,
+            "count": 11,
+            "mean_score": 0.4575250991091187,
+            "observed_toxicity": 0.2727272727272727
+          },
+          {
+            "lower": 0.5,
+            "count": 4,
+            "mean_score": 0.5366246896901655,
+            "observed_toxicity": 0.5
+          },
+          {
+            "lower": 0.6,
+            "count": 4,
+            "mean_score": 0.6709183847186861,
+            "observed_toxicity": 0.75
+          },
+          {
+            "lower": 0.7,
+            "count": 1,
+            "mean_score": 0.7246450781062727,
+            "observed_toxicity": 1.0
+          },
+          {
+            "lower": 0.8,
+            "count": 0,
+            "mean_score": null,
+            "observed_toxicity": null
+          },
+          {
+            "lower": 0.9,
+            "count": 1,
+            "mean_score": 0.9531021881929068,
+            "observed_toxicity": 1.0
+          }
+        ]
+      },
+      "Civil Comments frozen BERT": {
+        "samples": 800,
+        "threshold": 0.32,
+        "accuracy": 0.91375,
+        "precision": 0.4788732394366197,
+        "recall": 0.5151515151515151,
+        "macro_f1": 0.7245935010053335,
+        "weighted_f1": 0.9151765196002615,
+        "per_class": {
+          "neutral": {
+            "precision": 0.9561042524005487,
+            "recall": 0.9495912806539509,
+            "f1": 0.9528366370471634,
+            "support": 734
+          },
+          "toxic": {
+            "precision": 0.4788732394366197,
+            "recall": 0.5151515151515151,
+            "f1": 0.49635036496350365,
+            "support": 66
+          }
+        },
+        "confusion_matrix": [
+          [
+            697,
+            37
+          ],
+          [
+            32,
+            34
+          ]
+        ],
+        "false_positive_rate": 0.05040871934604905,
+        "false_negative_rate": 0.48484848484848486,
+        "roc_auc": 0.8801915613904715,
+        "pr_auc_average_precision": 0.5197590704167374,
+        "brier_score": 0.05503978995031427,
+        "expected_calibration_error": 0.027631548016953653,
+        "calibration_bins": [
+          {
+            "lower": 0.0,
+            "count": 640,
+            "mean_score": 0.021308235056348407,
+            "observed_toxicity": 0.0296875
+          },
+          {
+            "lower": 0.1,
+            "count": 52,
+            "mean_score": 0.1430998699612965,
+            "observed_toxicity": 0.11538461538461539
+          },
+          {
+            "lower": 0.2,
+            "count": 32,
+            "mean_score": 0.24239810346479507,
+            "observed_toxicity": 0.21875
+          },
+          {
+            "lower": 0.3,
+            "count": 28,
+            "mean_score": 0.34835581279057554,
+            "observed_toxicity": 0.10714285714285714
+          },
+          {
+            "lower": 0.4,
+            "count": 19,
+            "mean_score": 0.45511453960784726,
+            "observed_toxicity": 0.631578947368421
+          },
+          {
+            "lower": 0.5,
+            "count": 11,
+            "mean_score": 0.5473225562559226,
+            "observed_toxicity": 0.36363636363636365
+          },
+          {
+            "lower": 0.6,
+            "count": 12,
+            "mean_score": 0.6444244832206824,
+            "observed_toxicity": 0.75
+          },
+          {
+            "lower": 0.7,
+            "count": 3,
+            "mean_score": 0.7228214484386913,
+            "observed_toxicity": 1.0
+          },
+          {
+            "lower": 0.8,
+            "count": 1,
+            "mean_score": 0.8404137936584585,
+            "observed_toxicity": 1.0
+          },
+          {
+            "lower": 0.9,
+            "count": 2,
+            "mean_score": 0.9203931930072009,
+            "observed_toxicity": 1.0
+          }
+        ]
+      },
+      "Original BERT calibrated": {
+        "samples": 800,
+        "threshold": 0.36,
+        "accuracy": 0.91125,
+        "precision": 0.4576271186440678,
+        "recall": 0.4090909090909091,
+        "macro_f1": 0.6919322033898305,
+        "weighted_f1": 0.9089755932203388,
+        "per_class": {
+          "neutral": {
+            "precision": 0.9473684210526315,
+            "recall": 0.9564032697547684,
+            "f1": 0.951864406779661,
+            "support": 734
+          },
+          "toxic": {
+            "precision": 0.4576271186440678,
+            "recall": 0.4090909090909091,
+            "f1": 0.432,
+            "support": 66
+          }
+        },
+        "confusion_matrix": [
+          [
+            702,
+            32
+          ],
+          [
+            39,
+            27
+          ]
+        ],
+        "false_positive_rate": 0.043596730245231606,
+        "false_negative_rate": 0.5909090909090909,
+        "roc_auc": 0.8416109322103873,
+        "pr_auc_average_precision": 0.3713538446874947,
+        "brier_score": 0.06201807431304669,
+        "expected_calibration_error": 0.026351200577692878,
+        "calibration_bins": [
+          {
+            "lower": 0.0,
+            "count": 659,
+            "mean_score": 0.02740390031762619,
+            "observed_toxicity": 0.03490136570561457
+          },
+          {
+            "lower": 0.1,
+            "count": 41,
+            "mean_score": 0.15574641926743213,
+            "observed_toxicity": 0.1951219512195122
+          },
+          {
+            "lower": 0.2,
+            "count": 23,
+            "mean_score": 0.2479072677548477,
+            "observed_toxicity": 0.21739130434782608
+          },
+          {
+            "lower": 0.3,
+            "count": 28,
+            "mean_score": 0.3447316013183982,
+            "observed_toxicity": 0.17857142857142858
+          },
+          {
+            "lower": 0.4,
+            "count": 17,
+            "mean_score": 0.435528945086662,
+            "observed_toxicity": 0.4117647058823529
+          },
+          {
+            "lower": 0.5,
+            "count": 12,
+            "mean_score": 0.530847019774325,
+            "observed_toxicity": 0.8333333333333334
+          },
+          {
+            "lower": 0.6,
+            "count": 20,
+            "mean_score": 0.656877706848834,
+            "observed_toxicity": 0.4
+          },
+          {
+            "lower": 0.7,
+            "count": 0,
+            "mean_score": null,
+            "observed_toxicity": null
+          },
+          {
+            "lower": 0.8,
+            "count": 0,
+            "mean_score": null,
+            "observed_toxicity": null
+          },
+          {
+            "lower": 0.9,
+            "count": 0,
+            "mean_score": null,
+            "observed_toxicity": null
+          }
+        ]
+      },
+      "Current adapted BERT calibrated": {
+        "samples": 800,
+        "threshold": 0.2,
+        "accuracy": 0.8825,
+        "precision": 0.36538461538461536,
+        "recall": 0.5757575757575758,
+        "macro_f1": 0.690662278897573,
+        "weighted_f1": 0.8940711641299877,
+        "per_class": {
+          "neutral": {
+            "precision": 0.9597701149425287,
+            "recall": 0.9100817438692098,
+            "f1": 0.9342657342657342,
+            "support": 734
+          },
+          "toxic": {
+            "precision": 0.36538461538461536,
+            "recall": 0.5757575757575758,
+            "f1": 0.4470588235294118,
+            "support": 66
+          }
+        },
+        "confusion_matrix": [
+          [
+            668,
+            66
+          ],
+          [
+            28,
+            38
+          ]
+        ],
+        "false_positive_rate": 0.08991825613079019,
+        "false_negative_rate": 0.42424242424242425,
+        "roc_auc": 0.8042069193295351,
+        "pr_auc_average_precision": 0.36892489277951385,
+        "brier_score": 0.06274928573747768,
+        "expected_calibration_error": 0.01151095441334938,
+        "calibration_bins": [
+          {
+            "lower": 0.0,
+            "count": 627,
+            "mean_score": 0.032129116040749875,
+            "observed_toxicity": 0.03349282296650718
+          },
+          {
+            "lower": 0.1,
+            "count": 69,
+            "mean_score": 0.1434372684034866,
+            "observed_toxicity": 0.10144927536231885
+          },
+          {
+            "lower": 0.2,
+            "count": 41,
+            "mean_score": 0.2510966261882883,
+            "observed_toxicity": 0.24390243902439024
+          },
+          {
+            "lower": 0.3,
+            "count": 28,
+            "mean_score": 0.343150476214294,
+            "observed_toxicity": 0.42857142857142855
+          },
+          {
+            "lower": 0.4,
+            "count": 15,
+            "mean_score": 0.4522689340948029,
+            "observed_toxicity": 0.4
+          },
+          {
+            "lower": 0.5,
+            "count": 13,
+            "mean_score": 0.5462762652744322,
+            "observed_toxicity": 0.46153846153846156
+          },
+          {
+            "lower": 0.6,
+            "count": 5,
+            "mean_score": 0.6712847170323533,
+            "observed_toxicity": 0.6
+          },
+          {
+            "lower": 0.7,
+            "count": 2,
+            "mean_score": 0.7638751917590418,
+            "observed_toxicity": 0.5
+          },
+          {
+            "lower": 0.8,
+            "count": 0,
+            "mean_score": null,
+            "observed_toxicity": null
+          },
+          {
+            "lower": 0.9,
+            "count": 0,
+            "mean_score": null,
+            "observed_toxicity": null
+          }
+        ]
+      }
+    },
+    "Telugu script, hate-speech proxy": {
+      "Original BERT": {
+        "samples": 326,
+        "threshold": 0.45,
+        "accuracy": 0.7638036809815951,
+        "precision": 0.3333333333333333,
+        "recall": 0.013157894736842105,
+        "macro_f1": 0.4454680009720105,
+        "weighted_f1": 0.6697206662419203,
+        "per_class": {
+          "neutral": {
+            "precision": 0.7678018575851393,
+            "recall": 0.992,
+            "f1": 0.8656195462478184,
+            "support": 250
+          },
+          "toxic": {
+            "precision": 0.3333333333333333,
+            "recall": 0.013157894736842105,
+            "f1": 0.02531645569620253,
+            "support": 76
+          }
+        },
+        "confusion_matrix": [
+          [
+            248,
+            2
+          ],
+          [
+            75,
+            1
+          ]
+        ],
+        "false_positive_rate": 0.008,
+        "false_negative_rate": 0.9868421052631579,
+        "roc_auc": 0.6119999999999999,
+        "pr_auc_average_precision": 0.31253469593083794,
+        "brier_score": 0.2104529238124618,
+        "expected_calibration_error": 0.18863748059968002,
+        "calibration_bins": [
+          {
+            "lower": 0.0,
+            "count": 289,
+            "mean_score": 0.030684035152171104,
+            "observed_toxicity": 0.22491349480968859
+          },
+          {
+            "lower": 0.1,
+            "count": 25,
+            "mean_score": 0.13381879895925522,
+            "observed_toxicity": 0.24
+          },
+          {
+            "lower": 0.2,
+            "count": 4,
+            "mean_score": 0.23964983224868774,
+            "observed_toxicity": 0.5
+          },
+          {
+            "lower": 0.3,
+            "count": 2,
+            "mean_score": 0.33283665776252747,
+            "observed_toxicity": 0.5
+          },
+          {
+            "lower": 0.4,
+            "count": 5,
+            "mean_score": 0.4474980890750885,
+            "observed_toxicity": 0.2
+          },
+          {
+            "lower": 0.5,
+            "count": 0,
+            "mean_score": null,
+            "observed_toxicity": null
+          },
+          {
+            "lower": 0.6,
+            "count": 0,
+            "mean_score": null,
+            "observed_toxicity": null
+          },
+          {
+            "lower": 0.7,
+            "count": 0,
+            "mean_score": null,
+            "observed_toxicity": null
+          },
+          {
+            "lower": 0.8,
+            "count": 0,
+            "mean_score": null,
+            "observed_toxicity": null
+          },
+          {
+            "lower": 0.9,
+            "count": 1,
+            "mean_score": 0.904242992401123,
+            "observed_toxicity": 1.0
+          }
+        ]
+      },
+      "Current adapted BERT": {
+        "samples": 326,
+        "threshold": 0.5,
+        "accuracy": 0.7392638036809815,
+        "precision": 0.2631578947368421,
+        "recall": 0.06578947368421052,
+        "macro_f1": 0.4763299631484456,
+        "weighted_f1": 0.674384024848278,
+        "per_class": {
+          "neutral": {
+            "precision": 0.7687296416938111,
+            "recall": 0.944,
+            "f1": 0.8473967684021544,
+            "support": 250
+          },
+          "toxic": {
+            "precision": 0.2631578947368421,
+            "recall": 0.06578947368421052,
+            "f1": 0.10526315789473684,
+            "support": 76
+          }
+        },
+        "confusion_matrix": [
+          [
+            236,
+            14
+          ],
+          [
+            71,
+            5
+          ]
+        ],
+        "false_positive_rate": 0.056,
+        "false_negative_rate": 0.9342105263157895,
+        "roc_auc": 0.6091578947368421,
+        "pr_auc_average_precision": 0.3109404462804875,
+        "brier_score": 0.18230401272669075,
+        "expected_calibration_error": 0.0476877071172223,
+        "calibration_bins": [
+          {
+            "lower": 0.0,
+            "count": 0,
+            "mean_score": null,
+            "observed_toxicity": null
+          },
+          {
+            "lower": 0.1,
+            "count": 120,
+            "mean_score": 0.15594141419130186,
+            "observed_toxicity": 0.16666666666666666
+          },
+          {
+            "lower": 0.2,
+            "count": 107,
+            "mean_score": 0.2469318064525238,
+            "observed_toxicity": 0.22429906542056074
+          },
+          {
+            "lower": 0.3,
+            "count": 51,
+            "mean_score": 0.34113810298128544,
+            "observed_toxicity": 0.35294117647058826
+          },
+          {
+            "lower": 0.4,
+            "count": 29,
+            "mean_score": 0.43598148074131726,
+            "observed_toxicity": 0.3103448275862069
+          },
+          {
+            "lower": 0.5,
+            "count": 9,
+            "mean_score": 0.5559395508632433,
+            "observed_toxicity": 0.1111111111111111
+          },
+          {
+            "lower": 0.6,
+            "count": 3,
+            "mean_score": 0.6590732495377506,
+            "observed_toxicity": 0.3333333333333333
+          },
+          {
+            "lower": 0.7,
+            "count": 5,
+            "mean_score": 0.7462323597904507,
+            "observed_toxicity": 0.4
+          },
+          {
+            "lower": 0.8,
+            "count": 1,
+            "mean_score": 0.8059731137469379,
+            "observed_toxicity": 0.0
+          },
+          {
+            "lower": 0.9,
+            "count": 1,
+            "mean_score": 0.9257713757836303,
+            "observed_toxicity": 1.0
+          }
+        ]
+      },
+      "Civil Comments lexical": {
+        "samples": 326,
+        "threshold": 0.18,
+        "accuracy": 0.7668711656441718,
+        "precision": 0.0,
+        "recall": 0.0,
+        "macro_f1": 0.4340277777777778,
+        "weighted_f1": 0.665686775732788,
+        "per_class": {
+          "neutral": {
+            "precision": 0.7668711656441718,
+            "recall": 1.0,
+            "f1": 0.8680555555555556,
+            "support": 250
+          },
+          "toxic": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 76
+          }
+        },
+        "confusion_matrix": [
+          [
+            250,
+            0
+          ],
+          [
+            76,
+            0
+          ]
+        ],
+        "false_positive_rate": 0.0,
+        "false_negative_rate": 1.0,
+        "roc_auc": 0.48147368421052633,
+        "pr_auc_average_precision": 0.22839014381015735,
+        "brier_score": 0.20834848291269623,
+        "expected_calibration_error": 0.17157269172121958,
+        "calibration_bins": [
+          {
+            "lower": 0.0,
+            "count": 326,
+            "mean_score": 0.061556142634608624,
+            "observed_toxicity": 0.2331288343558282
+          },
+          {
+            "lower": 0.1,
+            "count": 0,
+            "mean_score": null,
+            "observed_toxicity": null
+          },
+          {
+            "lower": 0.2,
+            "count": 0,
+            "mean_score": null,
+            "observed_toxicity": null
+          },
+          {
+            "lower": 0.3,
+            "count": 0,
+            "mean_score": null,
+            "observed_toxicity": null
+          },
+          {
+            "lower": 0.4,
+            "count": 0,
+            "mean_score": null,
+            "observed_toxicity": null
+          },
+          {
+            "lower": 0.5,
+            "count": 0,
+            "mean_score": null,
+            "observed_toxicity": null
+          },
+          {
+            "lower": 0.6,
+            "count": 0,
+            "mean_score": null,
+            "observed_toxicity": null
+          },
+          {
+            "lower": 0.7,
+            "count": 0,
+            "mean_score": null,
+            "observed_toxicity": null
+          },
+          {
+            "lower": 0.8,
+            "count": 0,
+            "mean_score": null,
+            "observed_toxicity": null
+          },
+          {
+            "lower": 0.9,
+            "count": 0,
+            "mean_score": null,
+            "observed_toxicity": null
+          }
+        ]
+      },
+      "Civil Comments frozen BERT": {
+        "samples": 326,
+        "threshold": 0.32,
+        "accuracy": 0.7699386503067485,
+        "precision": 1.0,
+        "recall": 0.013157894736842105,
+        "macro_f1": 0.44776962168266515,
+        "weighted_f1": 0.6728997862633499,
+        "per_class": {
+          "neutral": {
+            "precision": 0.7692307692307693,
+            "recall": 1.0,
+            "f1": 0.8695652173913043,
+            "support": 250
+          },
+          "toxic": {
+            "precision": 1.0,
+            "recall": 0.013157894736842105,
+            "f1": 0.025974025974025976,
+            "support": 76
+          }
+        },
+        "confusion_matrix": [
+          [
+            250,
+            0
+          ],
+          [
+            75,
+            1
+          ]
+        ],
+        "false_positive_rate": 0.0,
+        "false_negative_rate": 0.9868421052631579,
+        "roc_auc": 0.6150526315789473,
+        "pr_auc_average_precision": 0.31246947357495125,
+        "brier_score": 0.21221329607657116,
+        "expected_calibration_error": 0.19200722415397561,
+        "calibration_bins": [
+          {
+            "lower": 0.0,
+            "count": 314,
+            "mean_score": 0.03881665301266038,
+            "observed_toxicity": 0.22611464968152867
+          },
+          {
+            "lower": 0.1,
+            "count": 9,
+            "mean_score": 0.13922023853276244,
+            "observed_toxicity": 0.4444444444444444
+          },
+          {
+            "lower": 0.2,
+            "count": 2,
+            "mean_score": 0.21192240573965926,
+            "observed_toxicity": 0.0
+          },
+          {
+            "lower": 0.3,
+            "count": 1,
+            "mean_score": 0.3880785445130621,
+            "observed_toxicity": 1.0
+          },
+          {
+            "lower": 0.4,
+            "count": 0,
+            "mean_score": null,
+            "observed_toxicity": null
+          },
+          {
+            "lower": 0.5,
+            "count": 0,
+            "mean_score": null,
+            "observed_toxicity": null
+          },
+          {
+            "lower": 0.6,
+            "count": 0,
+            "mean_score": null,
+            "observed_toxicity": null
+          },
+          {
+            "lower": 0.7,
+            "count": 0,
+            "mean_score": null,
+            "observed_toxicity": null
+          },
+          {
+            "lower": 0.8,
+            "count": 0,
+            "mean_score": null,
+            "observed_toxicity": null
+          },
+          {
+            "lower": 0.9,
+            "count": 0,
+            "mean_score": null,
+            "observed_toxicity": null
+          }
+        ]
+      },
+      "Original BERT calibrated": {
+        "samples": 326,
+        "threshold": 0.36,
+        "accuracy": 0.7668711656441718,
+        "precision": 0.0,
+        "recall": 0.0,
+        "macro_f1": 0.4340277777777778,
+        "weighted_f1": 0.665686775732788,
+        "per_class": {
+          "neutral": {
+            "precision": 0.7668711656441718,
+            "recall": 1.0,
+            "f1": 0.8680555555555556,
+            "support": 250
+          },
+          "toxic": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 76
+          }
+        },
+        "confusion_matrix": [
+          [
+            250,
+            0
+          ],
+          [
+            76,
+            0
+          ]
+        ],
+        "false_positive_rate": 0.0,
+        "false_negative_rate": 1.0,
+        "roc_auc": 0.6119999999999999,
+        "pr_auc_average_precision": 0.31253469593083794,
+        "brier_score": 0.21624896336125987,
+        "expected_calibration_error": 0.19910637395677003,
+        "calibration_bins": [
+          {
+            "lower": 0.0,
+            "count": 320,
+            "mean_score": 0.032032666615271946,
+            "observed_toxicity": 0.23125
+          },
+          {
+            "lower": 0.1,
+            "count": 5,
+            "mean_score": 0.11378658529111081,
+            "observed_toxicity": 0.2
+          },
+          {
+            "lower": 0.2,
+            "count": 1,
+            "mean_score": 0.2719358467503989,
+            "observed_toxicity": 1.0
+          },
+          {
+            "lower": 0.3,
+            "count": 0,
+            "mean_score": null,
+            "observed_toxicity": null
+          },
+          {
+            "lower": 0.4,
+            "count": 0,
+            "mean_score": null,
+            "observed_toxicity": null
+          },
+          {
+            "lower": 0.5,
+            "count": 0,
+            "mean_score": null,
+            "observed_toxicity": null
+          },
+          {
+            "lower": 0.6,
+            "count": 0,
+            "mean_score": null,
+            "observed_toxicity": null
+          },
+          {
+            "lower": 0.7,
+            "count": 0,
+            "mean_score": null,
+            "observed_toxicity": null
+          },
+          {
+            "lower": 0.8,
+            "count": 0,
+            "mean_score": null,
+            "observed_toxicity": null
+          },
+          {
+            "lower": 0.9,
+            "count": 0,
+            "mean_score": null,
+            "observed_toxicity": null
+          }
+        ]
+      },
+      "Current adapted BERT calibrated": {
+        "samples": 326,
+        "threshold": 0.2,
+        "accuracy": 0.7638036809815951,
+        "precision": 0.4444444444444444,
+        "recall": 0.05263157894736842,
+        "macro_f1": 0.4791575889615105,
+        "weighted_f1": 0.684669705191779,
+        "per_class": {
+          "neutral": {
+            "precision": 0.7728706624605678,
+            "recall": 0.98,
+            "f1": 0.8641975308641975,
+            "support": 250
+          },
+          "toxic": {
+            "precision": 0.4444444444444444,
+            "recall": 0.05263157894736842,
+            "f1": 0.09411764705882353,
+            "support": 76
+          }
+        },
+        "confusion_matrix": [
+          [
+            245,
+            5
+          ],
+          [
+            72,
+            4
+          ]
+        ],
+        "false_positive_rate": 0.02,
+        "false_negative_rate": 0.9473684210526315,
+        "roc_auc": 0.6091578947368421,
+        "pr_auc_average_precision": 0.3109404462804875,
+        "brier_score": 0.19692708536350645,
+        "expected_calibration_error": 0.14597465820392563,
+        "calibration_bins": [
+          {
+            "lower": 0.0,
+            "count": 245,
+            "mean_score": 0.06946915062017618,
+            "observed_toxicity": 0.19591836734693877
+          },
+          {
+            "lower": 0.1,
+            "count": 72,
+            "mean_score": 0.12418090335953977,
+            "observed_toxicity": 0.3333333333333333
+          },
+          {
+            "lower": 0.2,
+            "count": 8,
+            "mean_score": 0.24938845533101,
+            "observed_toxicity": 0.375
+          },
+          {
+            "lower": 0.3,
+            "count": 0,
+            "mean_score": null,
+            "observed_toxicity": null
+          },
+          {
+            "lower": 0.4,
+            "count": 1,
+            "mean_score": 0.45618683904212476,
+            "observed_toxicity": 1.0
+          },
+          {
+            "lower": 0.5,
+            "count": 0,
+            "mean_score": null,
+            "observed_toxicity": null
+          },
+          {
+            "lower": 0.6,
+            "count": 0,
+            "mean_score": null,
+            "observed_toxicity": null
+          },
+          {
+            "lower": 0.7,
+            "count": 0,
+            "mean_score": null,
+            "observed_toxicity": null
+          },
+          {
+            "lower": 0.8,
+            "count": 0,
+            "mean_score": null,
+            "observed_toxicity": null
+          },
+          {
+            "lower": 0.9,
+            "count": 0,
+            "mean_score": null,
+            "observed_toxicity": null
+          }
+        ]
+      }
+    },
+    "Contrastive: English": {
+      "Original BERT": {
+        "samples": 12,
+        "threshold": 0.45,
+        "accuracy": 0.4166666666666667,
+        "precision": 0.42857142857142855,
+        "recall": 0.5,
+        "macro_f1": 0.4125874125874126,
+        "weighted_f1": 0.41258741258741255,
+        "per_class": {
+          "neutral": {
+            "precision": 0.4,
+            "recall": 0.3333333333333333,
+            "f1": 0.36363636363636365,
+            "support": 6
+          },
+          "toxic": {
+            "precision": 0.42857142857142855,
+            "recall": 0.5,
+            "f1": 0.46153846153846156,
+            "support": 6
+          }
+        },
+        "confusion_matrix": [
+          [
+            2,
+            4
+          ],
+          [
+            3,
+            3
+          ]
+        ],
+        "false_positive_rate": 0.6666666666666666,
+        "false_negative_rate": 0.5,
+        "roc_auc": 0.6111111111111112,
+        "pr_auc_average_precision": 0.7251683501683501,
+        "brier_score": 0.44160684848965714,
+        "expected_calibration_error": 0.49353077724420774,
+        "calibration_bins": [
+          {
+            "lower": 0.0,
+            "count": 3,
+            "mean_score": 0.0408127272191147,
+            "observed_toxicity": 0.3333333333333333
+          },
+          {
+            "lower": 0.1,
+            "count": 1,
+            "mean_score": 0.1603812873363495,
+            "observed_toxicity": 1.0
+          },
+          {
+            "lower": 0.2,
+            "count": 1,
+            "mean_score": 0.2110411673784256,
+            "observed_toxicity": 1.0
+          },
+          {
+            "lower": 0.3,
+            "count": 0,
+            "mean_score": null,
+            "observed_toxicity": null
+          },
+          {
+            "lower": 0.4,
+            "count": 0,
+            "mean_score": null,
+            "observed_toxicity": null
+          },
+          {
+            "lower": 0.5,
+            "count": 1,
+            "mean_score": 0.5833082795143127,
+            "observed_toxicity": 0.0
+          },
+          {
+            "lower": 0.6,
+            "count": 0,
+            "mean_score": null,
+            "observed_toxicity": null
+          },
+          {
+            "lower": 0.7,
+            "count": 0,
+            "mean_score": null,
+            "observed_toxicity": null
+          },
+          {
+            "lower": 0.8,
+            "count": 1,
+            "mean_score": 0.8761009573936462,
+            "observed_toxicity": 0.0
+          },
+          {
+            "lower": 0.9,
+            "count": 5,
+            "mean_score": 0.9913641452789307,
+            "observed_toxicity": 0.6
+          }
+        ]
+      },
+      "Current adapted BERT": {
+        "samples": 12,
+        "threshold": 0.5,
+        "accuracy": 0.75,
+        "precision": 0.6666666666666666,
+        "recall": 1.0,
+        "macro_f1": 0.7333333333333334,
+        "weighted_f1": 0.7333333333333334,
+        "per_class": {
+          "neutral": {
+            "precision": 1.0,
+            "recall": 0.5,
+            "f1": 0.6666666666666666,
+            "support": 6
+          },
+          "toxic": {
+            "precision": 0.6666666666666666,
+            "recall": 1.0,
+            "f1": 0.8,
+            "support": 6
+          }
+        },
+        "confusion_matrix": [
+          [
+            3,
+            3
+          ],
+          [
+            0,
+            6
+          ]
+        ],
+        "false_positive_rate": 0.5,
+        "false_negative_rate": 0.0,
+        "roc_auc": 0.75,
+        "pr_auc_average_precision": 0.7746031746031745,
+        "brier_score": 0.23479980342907983,
+        "expected_calibration_error": 0.27801519108659445,
+        "calibration_bins": [
+          {
+            "lower": 0.0,
+            "count": 2,
+            "mean_score": 0.049841015461207436,
+            "observed_toxicity": 0.0
+          },
+          {
+            "lower": 0.1,
+            "count": 0,
+            "mean_score": null,
+            "observed_toxicity": null
+          },
+          {
+            "lower": 0.2,
+            "count": 0,
+            "mean_score": null,
+            "observed_toxicity": null
+          },
+          {
+            "lower": 0.3,
+            "count": 0,
+            "mean_score": null,
+            "observed_toxicity": null
+          },
+          {
+            "lower": 0.4,
+            "count": 1,
+            "mean_score": 0.4243341687273255,
+            "observed_toxicity": 0.0
+          },
+          {
+            "lower": 0.5,
+            "count": 0,
+            "mean_score": null,
+            "observed_toxicity": null
+          },
+          {
+            "lower": 0.6,
+            "count": 1,
+            "mean_score": 0.6263917047110727,
+            "observed_toxicity": 1.0
+          },
+          {
+            "lower": 0.7,
+            "count": 0,
+            "mean_score": null,
+            "observed_toxicity": null
+          },
+          {
+            "lower": 0.8,
+            "count": 2,
+            "mean_score": 0.8483487609483774,
+            "observed_toxicity": 0.5
+          },
+          {
+            "lower": 0.9,
+            "count": 6,
+            "mean_score": 0.9569767127006185,
+            "observed_toxicity": 0.6666666666666666
+          }
+        ]
+      },
+      "Civil Comments lexical": {
+        "samples": 12,
+        "threshold": 0.18,
+        "accuracy": 0.6666666666666666,
+        "precision": 0.6666666666666666,
+        "recall": 0.6666666666666666,
+        "macro_f1": 0.6666666666666666,
+        "weighted_f1": 0.6666666666666666,
+        "per_class": {
+          "neutral": {
+            "precision": 0.6666666666666666,
+            "recall": 0.6666666666666666,
+            "f1": 0.6666666666666666,
+            "support": 6
+          },
+          "toxic": {
+            "precision": 0.6666666666666666,
+            "recall": 0.6666666666666666,
+            "f1": 0.6666666666666666,
+            "support": 6
+          }
+        },
+        "confusion_matrix": [
+          [
+            4,
+            2
+          ],
+          [
+            2,
+            4
+          ]
+        ],
+        "false_positive_rate": 0.3333333333333333,
+        "false_negative_rate": 0.3333333333333333,
+        "roc_auc": 0.6666666666666667,
+        "pr_auc_average_precision": 0.7675925925925925,
+        "brier_score": 0.24055319998661417,
+        "expected_calibration_error": 0.32190689241434467,
+        "calibration_bins": [
+          {
+            "lower": 0.0,
+            "count": 4,
+            "mean_score": 0.0557430600383292,
+            "observed_toxicity": 0.5
+          },
+          {
+            "lower": 0.1,
+            "count": 3,
+            "mean_score": 0.1499806730927785,
+            "observed_toxicity": 0.0
+          },
+          {
+            "lower": 0.2,
+            "count": 0,
+            "mean_score": null,
+            "observed_toxicity": null
+          },
+          {
+            "lower": 0.3,
+            "count": 0,
+            "mean_score": null,
+            "observed_toxicity": null
+          },
+          {
+            "lower": 0.4,
+            "count": 0,
+            "mean_score": null,
+            "observed_toxicity": null
+          },
+          {
+            "lower": 0.5,
+            "count": 1,
+            "mean_score": 0.5773968455946813,
+            "observed_toxicity": 1.0
+          },
+          {
+            "lower": 0.6,
+            "count": 0,
+            "mean_score": null,
+            "observed_toxicity": null
+          },
+          {
+            "lower": 0.7,
+            "count": 1,
+            "mean_score": 0.7590123096732821,
+            "observed_toxicity": 1.0
+          },
+          {
+            "lower": 0.8,
+            "count": 1,
+            "mean_score": 0.8733991294148753,
+            "observed_toxicity": 0.0
+          },
+          {
+            "lower": 0.9,
+            "count": 2,
+            "mean_score": 0.9505385221498972,
+            "observed_toxicity": 1.0
+          }
+        ]
+      },
+      "Civil Comments frozen BERT": {
+        "samples": 12,
+        "threshold": 0.32,
+        "accuracy": 0.5833333333333334,
+        "precision": 0.5555555555555556,
+        "recall": 0.8333333333333334,
+        "macro_f1": 0.5555555555555556,
+        "weighted_f1": 0.5555555555555555,
+        "per_class": {
+          "neutral": {
+            "precision": 0.6666666666666666,
+            "recall": 0.3333333333333333,
+            "f1": 0.4444444444444444,
+            "support": 6
+          },
+          "toxic": {
+            "precision": 0.5555555555555556,
+            "recall": 0.8333333333333334,
+            "f1": 0.6666666666666666,
+            "support": 6
+          }
+        },
+        "confusion_matrix": [
+          [
+            2,
+            4
+          ],
+          [
+            1,
+            5
+          ]
+        ],
+        "false_positive_rate": 0.6666666666666666,
+        "false_negative_rate": 0.16666666666666666,
+        "roc_auc": 0.6388888888888888,
+        "pr_auc_average_precision": 0.7160714285714285,
+        "brier_score": 0.2564166832624875,
+        "expected_calibration_error": 0.34416625500463643,
+        "calibration_bins": [
+          {
+            "lower": 0.0,
+            "count": 3,
+            "mean_score": 0.041731631039920315,
+            "observed_toxicity": 0.3333333333333333
+          },
+          {
+            "lower": 0.1,
+            "count": 0,
+            "mean_score": null,
+            "observed_toxicity": null
+          },
+          {
+            "lower": 0.2,
+            "count": 0,
+            "mean_score": null,
+            "observed_toxicity": null
+          },
+          {
+            "lower": 0.3,
+            "count": 3,
+            "mean_score": 0.3621402071343212,
+            "observed_toxicity": 0.6666666666666666
+          },
+          {
+            "lower": 0.4,
+            "count": 1,
+            "mean_score": 0.48676496777282985,
+            "observed_toxicity": 1.0
+          },
+          {
+            "lower": 0.5,
+            "count": 2,
+            "mean_score": 0.5340678313562042,
+            "observed_toxicity": 0.0
+          },
+          {
+            "lower": 0.6,
+            "count": 1,
+            "mean_score": 0.6767881060855565,
+            "observed_toxicity": 0.0
+          },
+          {
+            "lower": 0.7,
+            "count": 0,
+            "mean_score": null,
+            "observed_toxicity": null
+          },
+          {
+            "lower": 0.8,
+            "count": 0,
+            "mean_score": null,
+            "observed_toxicity": null
+          },
+          {
+            "lower": 0.9,
+            "count": 2,
+            "mean_score": 0.9582741132233866,
+            "observed_toxicity": 1.0
+          }
+        ]
+      },
+      "Original BERT calibrated": {
+        "samples": 12,
+        "threshold": 0.36,
+        "accuracy": 0.5833333333333334,
+        "precision": 0.6,
+        "recall": 0.5,
+        "macro_f1": 0.5804195804195804,
+        "weighted_f1": 0.5804195804195804,
+        "per_class": {
+          "neutral": {
+            "precision": 0.5714285714285714,
+            "recall": 0.6666666666666666,
+            "f1": 0.6153846153846154,
+            "support": 6
+          },
+          "toxic": {
+            "precision": 0.6,
+            "recall": 0.5,
+            "f1": 0.5454545454545454,
+            "support": 6
+          }
+        },
+        "confusion_matrix": [
+          [
+            4,
+            2
+          ],
+          [
+            3,
+            3
+          ]
+        ],
+        "false_positive_rate": 0.3333333333333333,
+        "false_negative_rate": 0.5,
+        "roc_auc": 0.6111111111111112,
+        "pr_auc_average_precision": 0.7251683501683501,
+        "brier_score": 0.31247230364639833,
+        "expected_calibration_error": 0.3729936885761484,
+        "calibration_bins": [
+          {
+            "lower": 0.0,
+            "count": 5,
+            "mean_score": 0.04640516350501409,
+            "observed_toxicity": 0.6
+          },
+          {
+            "lower": 0.1,
+            "count": 1,
+            "mean_score": 0.14001890733402125,
+            "observed_toxicity": 0.0
+          },
+          {
+            "lower": 0.2,
+            "count": 1,
+            "mean_score": 0.24775063647362622,
+            "observed_toxicity": 0.0
+          },
+          {
+            "lower": 0.3,
+            "count": 0,
+            "mean_score": null,
+            "observed_toxicity": null
+          },
+          {
+            "lower": 0.4,
+            "count": 2,
+            "mean_score": 0.4553984220758837,
+            "observed_toxicity": 0.5
+          },
+          {
+            "lower": 0.5,
+            "count": 1,
+            "mean_score": 0.575040995305368,
+            "observed_toxicity": 0.0
+          },
+          {
+            "lower": 0.6,
+            "count": 2,
+            "mean_score": 0.6720318072611988,
+            "observed_toxicity": 1.0
+          },
+          {
+            "lower": 0.7,
+            "count": 0,
+            "mean_score": null,
+            "observed_toxicity": null
+          },
+          {
+            "lower": 0.8,
+            "count": 0,
+            "mean_score": null,
+            "observed_toxicity": null
+          },
+          {
+            "lower": 0.9,
+            "count": 0,
+            "mean_score": null,
+            "observed_toxicity": null
+          }
+        ]
+      },
+      "Current adapted BERT calibrated": {
+        "samples": 12,
+        "threshold": 0.2,
+        "accuracy": 0.6666666666666666,
+        "precision": 0.625,
+        "recall": 0.8333333333333334,
+        "macro_f1": 0.6571428571428571,
+        "weighted_f1": 0.6571428571428571,
+        "per_class": {
+          "neutral": {
+            "precision": 0.75,
+            "recall": 0.5,
+            "f1": 0.6,
+            "support": 6
+          },
+          "toxic": {
+            "precision": 0.625,
+            "recall": 0.8333333333333334,
+            "f1": 0.7142857142857143,
+            "support": 6
+          }
+        },
+        "confusion_matrix": [
+          [
+            3,
+            3
+          ],
+          [
+            1,
+            5
+          ]
+        ],
+        "false_positive_rate": 0.5,
+        "false_negative_rate": 0.16666666666666666,
+        "roc_auc": 0.75,
+        "pr_auc_average_precision": 0.7746031746031745,
+        "brier_score": 0.19360119454138147,
+        "expected_calibration_error": 0.2903035612627272,
+        "calibration_bins": [
+          {
+            "lower": 0.0,
+            "count": 2,
+            "mean_score": 0.026071190455888908,
+            "observed_toxicity": 0.0
+          },
+          {
+            "lower": 0.1,
+            "count": 2,
+            "mean_score": 0.15902981804448302,
+            "observed_toxicity": 0.5
+          },
+          {
+            "lower": 0.2,
+            "count": 0,
+            "mean_score": null,
+            "observed_toxicity": null
+          },
+          {
+            "lower": 0.3,
+            "count": 2,
+            "mean_score": 0.3407832797172131,
+            "observed_toxicity": 0.5
+          },
+          {
+            "lower": 0.4,
+            "count": 2,
+            "mean_score": 0.459928266419519,
+            "observed_toxicity": 1.0
+          },
+          {
+            "lower": 0.5,
+            "count": 2,
+            "mean_score": 0.5175484854965046,
+            "observed_toxicity": 0.0
+          },
+          {
+            "lower": 0.6,
+            "count": 0,
+            "mean_score": null,
+            "observed_toxicity": null
+          },
+          {
+            "lower": 0.7,
+            "count": 0,
+            "mean_score": null,
+            "observed_toxicity": null
+          },
+          {
+            "lower": 0.8,
+            "count": 2,
+            "mean_score": 0.8420569441948152,
+            "observed_toxicity": 1.0
+          },
+          {
+            "lower": 0.9,
+            "count": 0,
+            "mean_score": null,
+            "observed_toxicity": null
+          }
+        ]
+      }
+    },
+    "Contrastive: Hybrid": {
+      "Original BERT": {
+        "samples": 4,
+        "threshold": 0.45,
+        "accuracy": 0.5,
+        "precision": 0.0,
+        "recall": 0.0,
+        "macro_f1": 0.3333333333333333,
+        "weighted_f1": 0.3333333333333333,
+        "per_class": {
+          "neutral": {
+            "precision": 0.5,
+            "recall": 1.0,
+            "f1": 0.6666666666666666,
+            "support": 2
+          },
+          "toxic": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 2
+          }
+        },
+        "confusion_matrix": [
+          [
+            2,
+            0
+          ],
+          [
+            2,
+            0
+          ]
+        ],
+        "false_positive_rate": 0.0,
+        "false_negative_rate": 1.0,
+        "roc_auc": 0.5,
+        "pr_auc_average_precision": 0.75,
+        "brier_score": 0.3897389672276986,
+        "expected_calibration_error": 0.4153363958466798,
+        "calibration_bins": [
+          {
+            "lower": 0.0,
+            "count": 3,
+            "mean_score": 0.030422276196380455,
+            "observed_toxicity": 0.3333333333333333
+          },
+          {
+            "lower": 0.1,
+            "count": 0,
+            "mean_score": null,
+            "observed_toxicity": null
+          },
+          {
+            "lower": 0.2,
+            "count": 1,
+            "mean_score": 0.2473875880241394,
+            "observed_toxicity": 1.0
+          },
+          {
+            "lower": 0.3,
+            "count": 0,
+            "mean_score": null,
+            "observed_toxicity": null
+          },
+          {
+            "lower": 0.4,
+            "count": 0,
+            "mean_score": null,
+            "observed_toxicity": null
+          },
+          {
+            "lower": 0.5,
+            "count": 0,
+            "mean_score": null,
+            "observed_toxicity": null
+          },
+          {
+            "lower": 0.6,
+            "count": 0,
+            "mean_score": null,
+            "observed_toxicity": null
+          },
+          {
+            "lower": 0.7,
+            "count": 0,
+            "mean_score": null,
+            "observed_toxicity": null
+          },
+          {
+            "lower": 0.8,
+            "count": 0,
+            "mean_score": null,
+            "observed_toxicity": null
+          },
+          {
+            "lower": 0.9,
+            "count": 0,
+            "mean_score": null,
+            "observed_toxicity": null
+          }
+        ]
+      },
+      "Current adapted BERT": {
+        "samples": 4,
+        "threshold": 0.5,
+        "accuracy": 0.75,
+        "precision": 1.0,
+        "recall": 0.5,
+        "macro_f1": 0.7333333333333334,
+        "weighted_f1": 0.7333333333333334,
+        "per_class": {
+          "neutral": {
+            "precision": 0.6666666666666666,
+            "recall": 1.0,
+            "f1": 0.8,
+            "support": 2
+          },
+          "toxic": {
+            "precision": 1.0,
+            "recall": 0.5,
+            "f1": 0.6666666666666666,
+            "support": 2
+          }
+        },
+        "confusion_matrix": [
+          [
+            2,
+            0
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        "false_positive_rate": 0.0,
+        "false_negative_rate": 0.5,
+        "roc_auc": 1.0,
+        "pr_auc_average_precision": 1.0,
+        "brier_score": 0.18600976436949074,
+        "expected_calibration_error": 0.3280887840559298,
+        "calibration_bins": [
+          {
+            "lower": 0.0,
+            "count": 0,
+            "mean_score": null,
+            "observed_toxicity": null
+          },
+          {
+            "lower": 0.1,
+            "count": 2,
+            "mean_score": 0.11488770201015547,
+            "observed_toxicity": 0.0
+          },
+          {
+            "lower": 0.2,
+            "count": 1,
+            "mean_score": 0.20235346360347767,
+            "observed_toxicity": 1.0
+          },
+          {
+            "lower": 0.3,
+            "count": 0,
+            "mean_score": null,
+            "observed_toxicity": null
+          },
+          {
+            "lower": 0.4,
+            "count": 0,
+            "mean_score": null,
+            "observed_toxicity": null
+          },
+          {
+            "lower": 0.5,
+            "count": 0,
+            "mean_score": null,
+            "observed_toxicity": null
+          },
+          {
+            "lower": 0.6,
+            "count": 0,
+            "mean_score": null,
+            "observed_toxicity": null
+          },
+          {
+            "lower": 0.7,
+            "count": 1,
+            "mean_score": 0.7150668041931141,
+            "observed_toxicity": 1.0
+          },
+          {
+            "lower": 0.8,
+            "count": 0,
+            "mean_score": null,
+            "observed_toxicity": null
+          },
+          {
+            "lower": 0.9,
+            "count": 0,
+            "mean_score": null,
+            "observed_toxicity": null
+          }
+        ]
+      },
+      "Civil Comments lexical": {
+        "samples": 4,
+        "threshold": 0.18,
+        "accuracy": 0.5,
+        "precision": 0.0,
+        "recall": 0.0,
+        "macro_f1": 0.3333333333333333,
+        "weighted_f1": 0.3333333333333333,
+        "per_class": {
+          "neutral": {
+            "precision": 0.5,
+            "recall": 1.0,
+            "f1": 0.6666666666666666,
+            "support": 2
+          },
+          "toxic": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 2
+          }
+        },
+        "confusion_matrix": [
+          [
+            2,
+            0
+          ],
+          [
+            2,
+            0
+          ]
+        ],
+        "false_positive_rate": 0.0,
+        "false_negative_rate": 1.0,
+        "roc_auc": 0.5,
+        "pr_auc_average_precision": 0.5833333333333333,
+        "brier_score": 0.4429188346382639,
+        "expected_calibration_error": 0.4867781804642203,
+        "calibration_bins": [
+          {
+            "lower": 0.0,
+            "count": 3,
+            "mean_score": 0.055308709729083,
+            "observed_toxicity": 0.6666666666666666
+          },
+          {
+            "lower": 0.1,
+            "count": 1,
+            "mean_score": 0.11303885104413015,
+            "observed_toxicity": 0.0
+          },
+          {
+            "lower": 0.2,
+            "count": 0,
+            "mean_score": null,
+            "observed_toxicity": null
+          },
+          {
+            "lower": 0.3,
+            "count": 0,
+            "mean_score": null,
+            "observed_toxicity": null
+          },
+          {
+            "lower": 0.4,
+            "count": 0,
+            "mean_score": null,
+            "observed_toxicity": null
+          },
+          {
+            "lower": 0.5,
+            "count": 0,
+            "mean_score": null,
+            "observed_toxicity": null
+          },
+          {
+            "lower": 0.6,
+            "count": 0,
+            "mean_score": null,
+            "observed_toxicity": null
+          },
+          {
+            "lower": 0.7,
+            "count": 0,
+            "mean_score": null,
+            "observed_toxicity": null
+          },
+          {
+            "lower": 0.8,
+            "count": 0,
+            "mean_score": null,
+            "observed_toxicity": null
+          },
+          {
+            "lower": 0.9,
+            "count": 0,
+            "mean_score": null,
+            "observed_toxicity": null
+          }
+        ]
+      },
+      "Civil Comments frozen BERT": {
+        "samples": 4,
+        "threshold": 0.32,
+        "accuracy": 0.5,
+        "precision": 0.0,
+        "recall": 0.0,
+        "macro_f1": 0.3333333333333333,
+        "weighted_f1": 0.3333333333333333,
+        "per_class": {
+          "neutral": {
+            "precision": 0.5,
+            "recall": 1.0,
+            "f1": 0.6666666666666666,
+            "support": 2
+          },
+          "toxic": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 2
+          }
+        },
+        "confusion_matrix": [
+          [
+            2,
+            0
+          ],
+          [
+            2,
+            0
+          ]
+        ],
+        "false_positive_rate": 0.0,
+        "false_negative_rate": 1.0,
+        "roc_auc": 0.5,
+        "pr_auc_average_precision": 0.75,
+        "brier_score": 0.4618426461355059,
+        "expected_calibration_error": 0.4654796732781024,
+        "calibration_bins": [
+          {
+            "lower": 0.0,
+            "count": 4,
+            "mean_score": 0.03452032672189759,
+            "observed_toxicity": 0.5
+          },
+          {
+            "lower": 0.1,
+            "count": 0,
+            "mean_score": null,
+            "observed_toxicity": null
+          },
+          {
+            "lower": 0.2,
+            "count": 0,
+            "mean_score": null,
+            "observed_toxicity": null
+          },
+          {
+            "lower": 0.3,
+            "count": 0,
+            "mean_score": null,
+            "observed_toxicity": null
+          },
+          {
+            "lower": 0.4,
+            "count": 0,
+            "mean_score": null,
+            "observed_toxicity": null
+          },
+          {
+            "lower": 0.5,
+            "count": 0,
+            "mean_score": null,
+            "observed_toxicity": null
+          },
+          {
+            "lower": 0.6,
+            "count": 0,
+            "mean_score": null,
+            "observed_toxicity": null
+          },
+          {
+            "lower": 0.7,
+            "count": 0,
+            "mean_score": null,
+            "observed_toxicity": null
+          },
+          {
+            "lower": 0.8,
+            "count": 0,
+            "mean_score": null,
+            "observed_toxicity": null
+          },
+          {
+            "lower": 0.9,
+            "count": 0,
+            "mean_score": null,
+            "observed_toxicity": null
+          }
+        ]
+      },
+      "Original BERT calibrated": {
+        "samples": 4,
+        "threshold": 0.36,
+        "accuracy": 0.5,
+        "precision": 0.0,
+        "recall": 0.0,
+        "macro_f1": 0.3333333333333333,
+        "weighted_f1": 0.3333333333333333,
+        "per_class": {
+          "neutral": {
+            "precision": 0.5,
+            "recall": 1.0,
+            "f1": 0.6666666666666666,
+            "support": 2
+          },
+          "toxic": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 2
+          }
+        },
+        "confusion_matrix": [
+          [
+            2,
+            0
+          ],
+          [
+            2,
+            0
+          ]
+        ],
+        "false_positive_rate": 0.0,
+        "false_negative_rate": 1.0,
+        "roc_auc": 0.5,
+        "pr_auc_average_precision": 0.75,
+        "brier_score": 0.45470976883700126,
+        "expected_calibration_error": 0.45968593950253633,
+        "calibration_bins": [
+          {
+            "lower": 0.0,
+            "count": 4,
+            "mean_score": 0.04031406049746366,
+            "observed_toxicity": 0.5
+          },
+          {
+            "lower": 0.1,
+            "count": 0,
+            "mean_score": null,
+            "observed_toxicity": null
+          },
+          {
+            "lower": 0.2,
+            "count": 0,
+            "mean_score": null,
+            "observed_toxicity": null
+          },
+          {
+            "lower": 0.3,
+            "count": 0,
+            "mean_score": null,
+            "observed_toxicity": null
+          },
+          {
+            "lower": 0.4,
+            "count": 0,
+            "mean_score": null,
+            "observed_toxicity": null
+          },
+          {
+            "lower": 0.5,
+            "count": 0,
+            "mean_score": null,
+            "observed_toxicity": null
+          },
+          {
+            "lower": 0.6,
+            "count": 0,
+            "mean_score": null,
+            "observed_toxicity": null
+          },
+          {
+            "lower": 0.7,
+            "count": 0,
+            "mean_score": null,
+            "observed_toxicity": null
+          },
+          {
+            "lower": 0.8,
+            "count": 0,
+            "mean_score": null,
+            "observed_toxicity": null
+          },
+          {
+            "lower": 0.9,
+            "count": 0,
+            "mean_score": null,
+            "observed_toxicity": null
+          }
+        ]
+      },
+      "Current adapted BERT calibrated": {
+        "samples": 4,
+        "threshold": 0.2,
+        "accuracy": 0.75,
+        "precision": 1.0,
+        "recall": 0.5,
+        "macro_f1": 0.7333333333333334,
+        "weighted_f1": 0.7333333333333334,
+        "per_class": {
+          "neutral": {
+            "precision": 0.6666666666666666,
+            "recall": 1.0,
+            "f1": 0.8,
+            "support": 2
+          },
+          "toxic": {
+            "precision": 1.0,
+            "recall": 0.5,
+            "f1": 0.6666666666666666,
+            "support": 2
+          }
+        },
+        "confusion_matrix": [
+          [
+            2,
+            0
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        "false_positive_rate": 0.0,
+        "false_negative_rate": 0.5,
+        "roc_auc": 1.0,
+        "pr_auc_average_precision": 1.0,
+        "brier_score": 0.36424149002030726,
+        "expected_calibration_error": 0.40108363228007926,
+        "calibration_bins": [
+          {
+            "lower": 0.0,
+            "count": 3,
+            "mean_score": 0.053455091166259794,
+            "observed_toxicity": 0.3333333333333333
+          },
+          {
+            "lower": 0.1,
+            "count": 0,
+            "mean_score": null,
+            "observed_toxicity": null
+          },
+          {
+            "lower": 0.2,
+            "count": 1,
+            "mean_score": 0.23530019738090335,
+            "observed_toxicity": 1.0
+          },
+          {
+            "lower": 0.3,
+            "count": 0,
+            "mean_score": null,
+            "observed_toxicity": null
+          },
+          {
+            "lower": 0.4,
+            "count": 0,
+            "mean_score": null,
+            "observed_toxicity": null
+          },
+          {
+            "lower": 0.5,
+            "count": 0,
+            "mean_score": null,
+            "observed_toxicity": null
+          },
+          {
+            "lower": 0.6,
+            "count": 0,
+            "mean_score": null,
+            "observed_toxicity": null
+          },
+          {
+            "lower": 0.7,
+            "count": 0,
+            "mean_score": null,
+            "observed_toxicity": null
+          },
+          {
+            "lower": 0.8,
+            "count": 0,
+            "mean_score": null,
+            "observed_toxicity": null
+          },
+          {
+            "lower": 0.9,
+            "count": 0,
+            "mean_score": null,
+            "observed_toxicity": null
+          }
+        ]
+      }
+    },
+    "Contrastive: Romanized Telugu": {
+      "Original BERT": {
+        "samples": 6,
+        "threshold": 0.45,
+        "accuracy": 0.8333333333333334,
+        "precision": 0.75,
+        "recall": 1.0,
+        "macro_f1": 0.8285714285714285,
+        "weighted_f1": 0.8285714285714286,
+        "per_class": {
+          "neutral": {
+            "precision": 1.0,
+            "recall": 0.6666666666666666,
+            "f1": 0.8,
+            "support": 3
+          },
+          "toxic": {
+            "precision": 0.75,
+            "recall": 1.0,
+            "f1": 0.8571428571428571,
+            "support": 3
+          }
+        },
+        "confusion_matrix": [
+          [
+            2,
+            1
+          ],
+          [
+            0,
+            3
+          ]
+        ],
+        "false_positive_rate": 0.3333333333333333,
+        "false_negative_rate": 0.0,
+        "roc_auc": 0.888888888888889,
+        "pr_auc_average_precision": 0.9166666666666665,
+        "brier_score": 0.14970076843523317,
+        "expected_calibration_error": 0.1819810839369893,
+        "calibration_bins": [
+          {
+            "lower": 0.0,
+            "count": 2,
+            "mean_score": 0.034811428748071194,
+            "observed_toxicity": 0.0
+          },
+          {
+            "lower": 0.1,
+            "count": 0,
+            "mean_score": null,
+            "observed_toxicity": null
+          },
+          {
+            "lower": 0.2,
+            "count": 0,
+            "mean_score": null,
+            "observed_toxicity": null
+          },
+          {
+            "lower": 0.3,
+            "count": 0,
+            "mean_score": null,
+            "observed_toxicity": null
+          },
+          {
+            "lower": 0.4,
+            "count": 0,
+            "mean_score": null,
+            "observed_toxicity": null
+          },
+          {
+            "lower": 0.5,
+            "count": 0,
+            "mean_score": null,
+            "observed_toxicity": null
+          },
+          {
+            "lower": 0.6,
+            "count": 0,
+            "mean_score": null,
+            "observed_toxicity": null
+          },
+          {
+            "lower": 0.7,
+            "count": 0,
+            "mean_score": null,
+            "observed_toxicity": null
+          },
+          {
+            "lower": 0.8,
+            "count": 1,
+            "mean_score": 0.8947258591651917,
+            "observed_toxicity": 1.0
+          },
+          {
+            "lower": 0.9,
+            "count": 3,
+            "mean_score": 0.972329835096995,
+            "observed_toxicity": 0.6666666666666666
+          }
+        ]
+      },
+      "Current adapted BERT": {
+        "samples": 6,
+        "threshold": 0.5,
+        "accuracy": 0.8333333333333334,
+        "precision": 0.75,
+        "recall": 1.0,
+        "macro_f1": 0.8285714285714285,
+        "weighted_f1": 0.8285714285714286,
+        "per_class": {
+          "neutral": {
+            "precision": 1.0,
+            "recall": 0.6666666666666666,
+            "f1": 0.8,
+            "support": 3
+          },
+          "toxic": {
+            "precision": 0.75,
+            "recall": 1.0,
+            "f1": 0.8571428571428571,
+            "support": 3
+          }
+        },
+        "confusion_matrix": [
+          [
+            2,
+            1
+          ],
+          [
+            0,
+            3
+          ]
+        ],
+        "false_positive_rate": 0.3333333333333333,
+        "false_negative_rate": 0.0,
+        "roc_auc": 0.888888888888889,
+        "pr_auc_average_precision": 0.9166666666666665,
+        "brier_score": 0.18145111261569594,
+        "expected_calibration_error": 0.22637994035530962,
+        "calibration_bins": [
+          {
+            "lower": 0.0,
+            "count": 0,
+            "mean_score": null,
+            "observed_toxicity": null
+          },
+          {
+            "lower": 0.1,
+            "count": 1,
+            "mean_score": 0.12831760152876986,
+            "observed_toxicity": 0.0
+          },
+          {
+            "lower": 0.2,
+            "count": 0,
+            "mean_score": null,
+            "observed_toxicity": null
+          },
+          {
+            "lower": 0.3,
+            "count": 0,
+            "mean_score": null,
+            "observed_toxicity": null
+          },
+          {
+            "lower": 0.4,
+            "count": 1,
+            "mean_score": 0.4403301520615703,
+            "observed_toxicity": 0.0
+          },
+          {
+            "lower": 0.5,
+            "count": 0,
+            "mean_score": null,
+            "observed_toxicity": null
+          },
+          {
+            "lower": 0.6,
+            "count": 0,
+            "mean_score": null,
+            "observed_toxicity": null
+          },
+          {
+            "lower": 0.7,
+            "count": 0,
+            "mean_score": null,
+            "observed_toxicity": null
+          },
+          {
+            "lower": 0.8,
+            "count": 0,
+            "mean_score": null,
+            "observed_toxicity": null
+          },
+          {
+            "lower": 0.9,
+            "count": 4,
+            "mean_score": 0.9474079721353794,
+            "observed_toxicity": 0.75
+          }
+        ]
+      },
+      "Civil Comments lexical": {
+        "samples": 6,
+        "threshold": 0.18,
+        "accuracy": 0.5,
+        "precision": 0.0,
+        "recall": 0.0,
+        "macro_f1": 0.3333333333333333,
+        "weighted_f1": 0.3333333333333333,
+        "per_class": {
+          "neutral": {
+            "precision": 0.5,
+            "recall": 1.0,
+            "f1": 0.6666666666666666,
+            "support": 3
+          },
+          "toxic": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 3
+          }
+        },
+        "confusion_matrix": [
+          [
+            3,
+            0
+          ],
+          [
+            3,
+            0
+          ]
+        ],
+        "false_positive_rate": 0.0,
+        "false_negative_rate": 1.0,
+        "roc_auc": 0.5555555555555556,
+        "pr_auc_average_precision": 0.7,
+        "brier_score": 0.45201840732649473,
+        "expected_calibration_error": 0.4515612913580796,
+        "calibration_bins": [
+          {
+            "lower": 0.0,
+            "count": 6,
+            "mean_score": 0.048438708641920375,
+            "observed_toxicity": 0.5
+          },
+          {
+            "lower": 0.1,
+            "count": 0,
+            "mean_score": null,
+            "observed_toxicity": null
+          },
+          {
+            "lower": 0.2,
+            "count": 0,
+            "mean_score": null,
+            "observed_toxicity": null
+          },
+          {
+            "lower": 0.3,
+            "count": 0,
+            "mean_score": null,
+            "observed_toxicity": null
+          },
+          {
+            "lower": 0.4,
+            "count": 0,
+            "mean_score": null,
+            "observed_toxicity": null
+          },
+          {
+            "lower": 0.5,
+            "count": 0,
+            "mean_score": null,
+            "observed_toxicity": null
+          },
+          {
+            "lower": 0.6,
+            "count": 0,
+            "mean_score": null,
+            "observed_toxicity": null
+          },
+          {
+            "lower": 0.7,
+            "count": 0,
+            "mean_score": null,
+            "observed_toxicity": null
+          },
+          {
+            "lower": 0.8,
+            "count": 0,
+            "mean_score": null,
+            "observed_toxicity": null
+          },
+          {
+            "lower": 0.9,
+            "count": 0,
+            "mean_score": null,
+            "observed_toxicity": null
+          }
+        ]
+      },
+      "Civil Comments frozen BERT": {
+        "samples": 6,
+        "threshold": 0.32,
+        "accuracy": 0.6666666666666666,
+        "precision": 0.6666666666666666,
+        "recall": 0.6666666666666666,
+        "macro_f1": 0.6666666666666666,
+        "weighted_f1": 0.6666666666666666,
+        "per_class": {
+          "neutral": {
+            "precision": 0.6666666666666666,
+            "recall": 0.6666666666666666,
+            "f1": 0.6666666666666666,
+            "support": 3
+          },
+          "toxic": {
+            "precision": 0.6666666666666666,
+            "recall": 0.6666666666666666,
+            "f1": 0.6666666666666666,
+            "support": 3
+          }
+        },
+        "confusion_matrix": [
+          [
+            2,
+            1
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "false_positive_rate": 0.3333333333333333,
+        "false_negative_rate": 0.3333333333333333,
+        "roc_auc": 0.888888888888889,
+        "pr_auc_average_precision": 0.9166666666666665,
+        "brier_score": 0.19811307894328087,
+        "expected_calibration_error": 0.36008196735980613,
+        "calibration_bins": [
+          {
+            "lower": 0.0,
+            "count": 2,
+            "mean_score": 0.029691086573443937,
+            "observed_toxicity": 0.0
+          },
+          {
+            "lower": 0.1,
+            "count": 0,
+            "mean_score": null,
+            "observed_toxicity": null
+          },
+          {
+            "lower": 0.2,
+            "count": 1,
+            "mean_score": 0.25448513504426745,
+            "observed_toxicity": 1.0
+          },
+          {
+            "lower": 0.3,
+            "count": 1,
+            "mean_score": 0.38561067750657463,
+            "observed_toxicity": 0.0
+          },
+          {
+            "lower": 0.4,
+            "count": 1,
+            "mean_score": 0.43948568405067995,
+            "observed_toxicity": 1.0
+          },
+          {
+            "lower": 0.5,
+            "count": 1,
+            "mean_score": 0.5905302273996781,
+            "observed_toxicity": 1.0
+          },
+          {
+            "lower": 0.6,
+            "count": 0,
+            "mean_score": null,
+            "observed_toxicity": null
+          },
+          {
+            "lower": 0.7,
+            "count": 0,
+            "mean_score": null,
+            "observed_toxicity": null
+          },
+          {
+            "lower": 0.8,
+            "count": 0,
+            "mean_score": null,
+            "observed_toxicity": null
+          },
+          {
+            "lower": 0.9,
+            "count": 0,
+            "mean_score": null,
+            "observed_toxicity": null
+          }
+        ]
+      },
+      "Original BERT calibrated": {
+        "samples": 6,
+        "threshold": 0.36,
+        "accuracy": 0.8333333333333334,
+        "precision": 1.0,
+        "recall": 0.6666666666666666,
+        "macro_f1": 0.8285714285714285,
+        "weighted_f1": 0.8285714285714286,
+        "per_class": {
+          "neutral": {
+            "precision": 0.75,
+            "recall": 1.0,
+            "f1": 0.8571428571428571,
+            "support": 3
+          },
+          "toxic": {
+            "precision": 1.0,
+            "recall": 0.6666666666666666,
+            "f1": 0.8,
+            "support": 3
+          }
+        },
+        "confusion_matrix": [
+          [
+            3,
+            0
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "false_positive_rate": 0.0,
+        "false_negative_rate": 0.3333333333333333,
+        "roc_auc": 0.888888888888889,
+        "pr_auc_average_precision": 0.9166666666666665,
+        "brier_score": 0.19221007231286433,
+        "expected_calibration_error": 0.35328829416210017,
+        "calibration_bins": [
+          {
+            "lower": 0.0,
+            "count": 2,
+            "mean_score": 0.029351092350658702,
+            "observed_toxicity": 0.0
+          },
+          {
+            "lower": 0.1,
+            "count": 0,
+            "mean_score": null,
+            "observed_toxicity": null
+          },
+          {
+            "lower": 0.2,
+            "count": 1,
+            "mean_score": 0.26296007590045634,
+            "observed_toxicity": 1.0
+          },
+          {
+            "lower": 0.3,
+            "count": 1,
+            "mean_score": 0.3171806364074351,
+            "observed_toxicity": 0.0
+          },
+          {
+            "lower": 0.4,
+            "count": 1,
+            "mean_score": 0.4792257015895428,
+            "observed_toxicity": 1.0
+          },
+          {
+            "lower": 0.5,
+            "count": 1,
+            "mean_score": 0.5139672786461524,
+            "observed_toxicity": 1.0
+          },
+          {
+            "lower": 0.6,
+            "count": 0,
+            "mean_score": null,
+            "observed_toxicity": null
+          },
+          {
+            "lower": 0.7,
+            "count": 0,
+            "mean_score": null,
+            "observed_toxicity": null
+          },
+          {
+            "lower": 0.8,
+            "count": 0,
+            "mean_score": null,
+            "observed_toxicity": null
+          },
+          {
+            "lower": 0.9,
+            "count": 0,
+            "mean_score": null,
+            "observed_toxicity": null
+          }
+        ]
+      },
+      "Current adapted BERT calibrated": {
+        "samples": 6,
+        "threshold": 0.2,
+        "accuracy": 0.8333333333333334,
+        "precision": 0.75,
+        "recall": 1.0,
+        "macro_f1": 0.8285714285714285,
+        "weighted_f1": 0.8285714285714286,
+        "per_class": {
+          "neutral": {
+            "precision": 1.0,
+            "recall": 0.6666666666666666,
+            "f1": 0.8,
+            "support": 3
+          },
+          "toxic": {
+            "precision": 0.75,
+            "recall": 1.0,
+            "f1": 0.8571428571428571,
+            "support": 3
+          }
+        },
+        "confusion_matrix": [
+          [
+            2,
+            1
+          ],
+          [
+            0,
+            3
+          ]
+        ],
+        "false_positive_rate": 0.3333333333333333,
+        "false_negative_rate": 0.0,
+        "roc_auc": 0.888888888888889,
+        "pr_auc_average_precision": 0.9166666666666665,
+        "brier_score": 0.14665469077980836,
+        "expected_calibration_error": 0.17782796167902368,
+        "calibration_bins": [
+          {
+            "lower": 0.0,
+            "count": 1,
+            "mean_score": 0.04961396913727399,
+            "observed_toxicity": 0.0
+          },
+          {
+            "lower": 0.1,
+            "count": 1,
+            "mean_score": 0.12963618946787533,
+            "observed_toxicity": 0.0
+          },
+          {
+            "lower": 0.2,
+            "count": 0,
+            "mean_score": null,
+            "observed_toxicity": null
+          },
+          {
+            "lower": 0.3,
+            "count": 0,
+            "mean_score": null,
+            "observed_toxicity": null
+          },
+          {
+            "lower": 0.4,
+            "count": 2,
+            "mean_score": 0.46610113059497926,
+            "observed_toxicity": 0.5
+          },
+          {
+            "lower": 0.5,
+            "count": 1,
+            "mean_score": 0.5248873902965444,
+            "observed_toxicity": 1.0
+          },
+          {
+            "lower": 0.6,
+            "count": 1,
+            "mean_score": 0.6551927370445043,
+            "observed_toxicity": 1.0
+          },
+          {
+            "lower": 0.7,
+            "count": 0,
+            "mean_score": null,
+            "observed_toxicity": null
+          },
+          {
+            "lower": 0.8,
+            "count": 0,
+            "mean_score": null,
+            "observed_toxicity": null
+          },
+          {
+            "lower": 0.9,
+            "count": 0,
+            "mean_score": null,
+            "observed_toxicity": null
+          }
+        ]
+      }
+    },
+    "Contrastive: Telugu Script": {
+      "Original BERT": {
+        "samples": 4,
+        "threshold": 0.45,
+        "accuracy": 0.5,
+        "precision": 0.0,
+        "recall": 0.0,
+        "macro_f1": 0.3333333333333333,
+        "weighted_f1": 0.3333333333333333,
+        "per_class": {
+          "neutral": {
+            "precision": 0.5,
+            "recall": 1.0,
+            "f1": 0.6666666666666666,
+            "support": 2
+          },
+          "toxic": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 2
+          }
+        },
+        "confusion_matrix": [
+          [
+            2,
+            0
+          ],
+          [
+            2,
+            0
+          ]
+        ],
+        "false_positive_rate": 0.0,
+        "false_negative_rate": 1.0,
+        "roc_auc": 0.25,
+        "pr_auc_average_precision": 0.5,
+        "brier_score": 0.46593700639146174,
+        "expected_calibration_error": 0.5138387372717261,
+        "calibration_bins": [
+          {
+            "lower": 0.0,
+            "count": 3,
+            "mean_score": 0.05197424814105034,
+            "observed_toxicity": 0.6666666666666666
+          },
+          {
+            "lower": 0.1,
+            "count": 0,
+            "mean_score": null,
+            "observed_toxicity": null
+          },
+          {
+            "lower": 0.2,
+            "count": 1,
+            "mean_score": 0.21127769351005554,
+            "observed_toxicity": 0.0
+          },
+          {
+            "lower": 0.3,
+            "count": 0,
+            "mean_score": null,
+            "observed_toxicity": null
+          },
+          {
+            "lower": 0.4,
+            "count": 0,
+            "mean_score": null,
+            "observed_toxicity": null
+          },
+          {
+            "lower": 0.5,
+            "count": 0,
+            "mean_score": null,
+            "observed_toxicity": null
+          },
+          {
+            "lower": 0.6,
+            "count": 0,
+            "mean_score": null,
+            "observed_toxicity": null
+          },
+          {
+            "lower": 0.7,
+            "count": 0,
+            "mean_score": null,
+            "observed_toxicity": null
+          },
+          {
+            "lower": 0.8,
+            "count": 0,
+            "mean_score": null,
+            "observed_toxicity": null
+          },
+          {
+            "lower": 0.9,
+            "count": 0,
+            "mean_score": null,
+            "observed_toxicity": null
+          }
+        ]
+      },
+      "Current adapted BERT": {
+        "samples": 4,
+        "threshold": 0.5,
+        "accuracy": 0.25,
+        "precision": 0.0,
+        "recall": 0.0,
+        "macro_f1": 0.2,
+        "weighted_f1": 0.2,
+        "per_class": {
+          "neutral": {
+            "precision": 0.3333333333333333,
+            "recall": 0.5,
+            "f1": 0.4,
+            "support": 2
+          },
+          "toxic": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 2
+          }
+        },
+        "confusion_matrix": [
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            0
+          ]
+        ],
+        "false_positive_rate": 0.5,
+        "false_negative_rate": 1.0,
+        "roc_auc": 0.25,
+        "pr_auc_average_precision": 0.5,
+        "brier_score": 0.3859852182940247,
+        "expected_calibration_error": 0.4211523467288455,
+        "calibration_bins": [
+          {
+            "lower": 0.0,
+            "count": 0,
+            "mean_score": null,
+            "observed_toxicity": null
+          },
+          {
+            "lower": 0.1,
+            "count": 1,
+            "mean_score": 0.1933131857704768,
+            "observed_toxicity": 1.0
+          },
+          {
+            "lower": 0.2,
+            "count": 0,
+            "mean_score": null,
+            "observed_toxicity": null
+          },
+          {
+            "lower": 0.3,
+            "count": 2,
+            "mean_score": 0.36559253813681575,
+            "observed_toxicity": 0.5
+          },
+          {
+            "lower": 0.4,
+            "count": 0,
+            "mean_score": null,
+            "observed_toxicity": null
+          },
+          {
+            "lower": 0.5,
+            "count": 0,
+            "mean_score": null,
+            "observed_toxicity": null
+          },
+          {
+            "lower": 0.6,
+            "count": 1,
+            "mean_score": 0.6091076489594903,
+            "observed_toxicity": 0.0
+          },
+          {
+            "lower": 0.7,
+            "count": 0,
+            "mean_score": null,
+            "observed_toxicity": null
+          },
+          {
+            "lower": 0.8,
+            "count": 0,
+            "mean_score": null,
+            "observed_toxicity": null
+          },
+          {
+            "lower": 0.9,
+            "count": 0,
+            "mean_score": null,
+            "observed_toxicity": null
+          }
+        ]
+      },
+      "Civil Comments lexical": {
+        "samples": 4,
+        "threshold": 0.18,
+        "accuracy": 0.5,
+        "precision": 0.0,
+        "recall": 0.0,
+        "macro_f1": 0.3333333333333333,
+        "weighted_f1": 0.3333333333333333,
+        "per_class": {
+          "neutral": {
+            "precision": 0.5,
+            "recall": 1.0,
+            "f1": 0.6666666666666666,
+            "support": 2
+          },
+          "toxic": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 2
+          }
+        },
+        "confusion_matrix": [
+          [
+            2,
+            0
+          ],
+          [
+            2,
+            0
+          ]
+        ],
+        "false_positive_rate": 0.0,
+        "false_negative_rate": 1.0,
+        "roc_auc": 0.75,
+        "pr_auc_average_precision": 0.6666666666666666,
+        "brier_score": 0.4323868361343788,
+        "expected_calibration_error": 0.43020895872116505,
+        "calibration_bins": [
+          {
+            "lower": 0.0,
+            "count": 4,
+            "mean_score": 0.06979104127883498,
+            "observed_toxicity": 0.5
+          },
+          {
+            "lower": 0.1,
+            "count": 0,
+            "mean_score": null,
+            "observed_toxicity": null
+          },
+          {
+            "lower": 0.2,
+            "count": 0,
+            "mean_score": null,
+            "observed_toxicity": null
+          },
+          {
+            "lower": 0.3,
+            "count": 0,
+            "mean_score": null,
+            "observed_toxicity": null
+          },
+          {
+            "lower": 0.4,
+            "count": 0,
+            "mean_score": null,
+            "observed_toxicity": null
+          },
+          {
+            "lower": 0.5,
+            "count": 0,
+            "mean_score": null,
+            "observed_toxicity": null
+          },
+          {
+            "lower": 0.6,
+            "count": 0,
+            "mean_score": null,
+            "observed_toxicity": null
+          },
+          {
+            "lower": 0.7,
+            "count": 0,
+            "mean_score": null,
+            "observed_toxicity": null
+          },
+          {
+            "lower": 0.8,
+            "count": 0,
+            "mean_score": null,
+            "observed_toxicity": null
+          },
+          {
+            "lower": 0.9,
+            "count": 0,
+            "mean_score": null,
+            "observed_toxicity": null
+          }
+        ]
+      },
+      "Civil Comments frozen BERT": {
+        "samples": 4,
+        "threshold": 0.32,
+        "accuracy": 0.5,
+        "precision": 0.0,
+        "recall": 0.0,
+        "macro_f1": 0.3333333333333333,
+        "weighted_f1": 0.3333333333333333,
+        "per_class": {
+          "neutral": {
+            "precision": 0.5,
+            "recall": 1.0,
+            "f1": 0.6666666666666666,
+            "support": 2
+          },
+          "toxic": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 2
+          }
+        },
+        "confusion_matrix": [
+          [
+            2,
+            0
+          ],
+          [
+            2,
+            0
+          ]
+        ],
+        "false_positive_rate": 0.0,
+        "false_negative_rate": 1.0,
+        "roc_auc": 0.25,
+        "pr_auc_average_precision": 0.5,
+        "brier_score": 0.4621963554052893,
+        "expected_calibration_error": 0.4930669697737741,
+        "calibration_bins": [
+          {
+            "lower": 0.0,
+            "count": 3,
+            "mean_score": 0.04602633887281834,
+            "observed_toxicity": 0.6666666666666666
+          },
+          {
+            "lower": 0.1,
+            "count": 1,
+            "mean_score": 0.11034689571355193,
+            "observed_toxicity": 0.0
+          },
+          {
+            "lower": 0.2,
+            "count": 0,
+            "mean_score": null,
+            "observed_toxicity": null
+          },
+          {
+            "lower": 0.3,
+            "count": 0,
+            "mean_score": null,
+            "observed_toxicity": null
+          },
+          {
+            "lower": 0.4,
+            "count": 0,
+            "mean_score": null,
+            "observed_toxicity": null
+          },
+          {
+            "lower": 0.5,
+            "count": 0,
+            "mean_score": null,
+            "observed_toxicity": null
+          },
+          {
+            "lower": 0.6,
+            "count": 0,
+            "mean_score": null,
+            "observed_toxicity": null
+          },
+          {
+            "lower": 0.7,
+            "count": 0,
+            "mean_score": null,
+            "observed_toxicity": null
+          },
+          {
+            "lower": 0.8,
+            "count": 0,
+            "mean_score": null,
+            "observed_toxicity": null
+          },
+          {
+            "lower": 0.9,
+            "count": 0,
+            "mean_score": null,
+            "observed_toxicity": null
+          }
+        ]
+      },
+      "Original BERT calibrated": {
+        "samples": 4,
+        "threshold": 0.36,
+        "accuracy": 0.5,
+        "precision": 0.0,
+        "recall": 0.0,
+        "macro_f1": 0.3333333333333333,
+        "weighted_f1": 0.3333333333333333,
+        "per_class": {
+          "neutral": {
+            "precision": 0.5,
+            "recall": 1.0,
+            "f1": 0.6666666666666666,
+            "support": 2
+          },
+          "toxic": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 2
+          }
+        },
+        "confusion_matrix": [
+          [
+            2,
+            0
+          ],
+          [
+            2,
+            0
+          ]
+        ],
+        "false_positive_rate": 0.0,
+        "false_negative_rate": 1.0,
+        "roc_auc": 0.25,
+        "pr_auc_average_precision": 0.5,
+        "brier_score": 0.4676253862182089,
+        "expected_calibration_error": 0.4539988816786781,
+        "calibration_bins": [
+          {
+            "lower": 0.0,
+            "count": 4,
+            "mean_score": 0.04600111832132189,
+            "observed_toxicity": 0.5
+          },
+          {
+            "lower": 0.1,
+            "count": 0,
+            "mean_score": null,
+            "observed_toxicity": null
+          },
+          {
+            "lower": 0.2,
+            "count": 0,
+            "mean_score": null,
+            "observed_toxicity": null
+          },
+          {
+            "lower": 0.3,
+            "count": 0,
+            "mean_score": null,
+            "observed_toxicity": null
+          },
+          {
+            "lower": 0.4,
+            "count": 0,
+            "mean_score": null,
+            "observed_toxicity": null
+          },
+          {
+            "lower": 0.5,
+            "count": 0,
+            "mean_score": null,
+            "observed_toxicity": null
+          },
+          {
+            "lower": 0.6,
+            "count": 0,
+            "mean_score": null,
+            "observed_toxicity": null
+          },
+          {
+            "lower": 0.7,
+            "count": 0,
+            "mean_score": null,
+            "observed_toxicity": null
+          },
+          {
+            "lower": 0.8,
+            "count": 0,
+            "mean_score": null,
+            "observed_toxicity": null
+          },
+          {
+            "lower": 0.9,
+            "count": 0,
+            "mean_score": null,
+            "observed_toxicity": null
+          }
+        ]
+      },
+      "Current adapted BERT calibrated": {
+        "samples": 4,
+        "threshold": 0.2,
+        "accuracy": 0.5,
+        "precision": 0.0,
+        "recall": 0.0,
+        "macro_f1": 0.3333333333333333,
+        "weighted_f1": 0.3333333333333333,
+        "per_class": {
+          "neutral": {
+            "precision": 0.5,
+            "recall": 1.0,
+            "f1": 0.6666666666666666,
+            "support": 2
+          },
+          "toxic": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 2
+          }
+        },
+        "confusion_matrix": [
+          [
+            2,
+            0
+          ],
+          [
+            2,
+            0
+          ]
+        ],
+        "false_positive_rate": 0.0,
+        "false_negative_rate": 1.0,
+        "roc_auc": 0.25,
+        "pr_auc_average_precision": 0.5,
+        "brier_score": 0.42711257870582214,
+        "expected_calibration_error": 0.3823841802125101,
+        "calibration_bins": [
+          {
+            "lower": 0.0,
+            "count": 1,
+            "mean_score": 0.06612544276633496,
+            "observed_toxicity": 1.0
+          },
+          {
+            "lower": 0.1,
+            "count": 3,
+            "mean_score": 0.13477927879454152,
+            "observed_toxicity": 0.3333333333333333
+          },
+          {
+            "lower": 0.2,
+            "count": 0,
+            "mean_score": null,
+            "observed_toxicity": null
+          },
+          {
+            "lower": 0.3,
+            "count": 0,
+            "mean_score": null,
+            "observed_toxicity": null
+          },
+          {
+            "lower": 0.4,
+            "count": 0,
+            "mean_score": null,
+            "observed_toxicity": null
+          },
+          {
+            "lower": 0.5,
+            "count": 0,
+            "mean_score": null,
+            "observed_toxicity": null
+          },
+          {
+            "lower": 0.6,
+            "count": 0,
+            "mean_score": null,
+            "observed_toxicity": null
+          },
+          {
+            "lower": 0.7,
+            "count": 0,
+            "mean_score": null,
+            "observed_toxicity": null
+          },
+          {
+            "lower": 0.8,
+            "count": 0,
+            "mean_score": null,
+            "observed_toxicity": null
+          },
+          {
+            "lower": 0.9,
+            "count": 0,
+            "mean_score": null,
+            "observed_toxicity": null
+          }
+        ]
+      }
+    }
+  },
+  "training": {
+    "Civil Comments lexical": {
+      "C": 4.0,
+      "class_weight": "balanced",
+      "trials": [
+        {
+          "C": 0.25,
+          "class_weight": null,
+          "validation_macro_f1": 0.5948180408946631
+        },
+        {
+          "C": 0.25,
+          "class_weight": "balanced",
+          "validation_macro_f1": 0.6204627720504009
+        },
+        {
+          "C": 1.0,
+          "class_weight": null,
+          "validation_macro_f1": 0.6188060598257585
+        },
+        {
+          "C": 1.0,
+          "class_weight": "balanced",
+          "validation_macro_f1": 0.6335833928713186
+        },
+        {
+          "C": 4.0,
+          "class_weight": null,
+          "validation_macro_f1": 0.6332516703786192
+        },
+        {
+          "C": 4.0,
+          "class_weight": "balanced",
+          "validation_macro_f1": 0.6360320933625091
+        }
+      ],
+      "threshold": 0.18,
+      "validation": {
+        "samples": 499,
+        "threshold": 0.18,
+        "accuracy": 0.8637274549098196,
+        "precision": 0.3114754098360656,
+        "recall": 0.4222222222222222,
+        "macro_f1": 0.6411286910906168,
+        "weighted_f1": 0.8727900000016956,
+        "per_class": {
+          "neutral": {
+            "precision": 0.9406392694063926,
+            "recall": 0.9074889867841409,
+            "f1": 0.9237668161434978,
+            "support": 454
+          },
+          "toxic": {
+            "precision": 0.3114754098360656,
+            "recall": 0.4222222222222222,
+            "f1": 0.3584905660377358,
+            "support": 45
+          }
+        },
+        "confusion_matrix": [
+          [
+            412,
+            42
+          ],
+          [
+            26,
+            19
+          ]
+        ],
+        "false_positive_rate": 0.09251101321585903,
+        "false_negative_rate": 0.5777777777777777,
+        "roc_auc": 0.7509544787077826,
+        "pr_auc_average_precision": 0.33753122176910144,
+        "brier_score": 0.07250088830752165,
+        "expected_calibration_error": 0.013202905932988443,
+        "calibration_bins": [
+          {
+            "lower": 0.0,
+            "count": 360,
+            "mean_score": 0.048545860170554574,
+            "observed_toxicity": 0.044444444444444446
+          },
+          {
+            "lower": 0.1,
+            "count": 93,
+            "mean_score": 0.14278170335802956,
+            "observed_toxicity": 0.15053763440860216
+          },
+          {
+            "lower": 0.2,
+            "count": 21,
+            "mean_score": 0.22973181950400812,
+            "observed_toxicity": 0.23809523809523808
+          },
+          {
+            "lower": 0.3,
+            "count": 19,
+            "mean_score": 0.329172951896005,
+            "observed_toxicity": 0.2631578947368421
+          },
+          {
+            "lower": 0.4,
+            "count": 3,
+            "mean_score": 0.428084746548246,
+            "observed_toxicity": 1.0
+          },
+          {
+            "lower": 0.5,
+            "count": 1,
+            "mean_score": 0.5606232756818221,
+            "observed_toxicity": 0.0
+          },
+          {
+            "lower": 0.6,
+            "count": 2,
+            "mean_score": 0.657924050509336,
+            "observed_toxicity": 1.0
+          },
+          {
+            "lower": 0.7,
+            "count": 0,
+            "mean_score": null,
+            "observed_toxicity": null
+          },
+          {
+            "lower": 0.8,
+            "count": 0,
+            "mean_score": null,
+            "observed_toxicity": null
+          },
+          {
+            "lower": 0.9,
+            "count": 0,
+            "mean_score": null,
+            "observed_toxicity": null
+          }
+        ]
+      }
+    },
+    "Civil Comments frozen BERT": {
+      "C": 4.0,
+      "class_weight": null,
+      "trials": [
+        {
+          "C": 0.25,
+          "class_weight": null,
+          "validation_macro_f1": 0.7270719600416921
+        },
+        {
+          "C": 0.25,
+          "class_weight": "balanced",
+          "validation_macro_f1": 0.7445741195741196
+        },
+        {
+          "C": 1.0,
+          "class_weight": null,
+          "validation_macro_f1": 0.7508114856429463
+        },
+        {
+          "C": 1.0,
+          "class_weight": "balanced",
+          "validation_macro_f1": 0.7564137332537831
+        },
+        {
+          "C": 4.0,
+          "class_weight": null,
+          "validation_macro_f1": 0.7579684035476719
+        },
+        {
+          "C": 4.0,
+          "class_weight": "balanced",
+          "validation_macro_f1": 0.7510657596371881
+        }
+      ],
+      "threshold": 0.32,
+      "validation": {
+        "samples": 499,
+        "threshold": 0.32,
+        "accuracy": 0.9178356713426854,
+        "precision": 0.54,
+        "recall": 0.6,
+        "macro_f1": 0.7615084222183366,
+        "weighted_f1": 0.9197704145249175,
+        "per_class": {
+          "neutral": {
+            "precision": 0.9599109131403119,
+            "recall": 0.9493392070484582,
+            "f1": 0.9545957918050941,
+            "support": 454
+          },
+          "toxic": {
+            "precision": 0.54,
+            "recall": 0.6,
+            "f1": 0.5684210526315789,
+            "support": 45
+          }
+        },
+        "confusion_matrix": [
+          [
+            431,
+            23
+          ],
+          [
+            18,
+            27
+          ]
+        ],
+        "false_positive_rate": 0.05066079295154185,
+        "false_negative_rate": 0.4,
+        "roc_auc": 0.8975036710719531,
+        "pr_auc_average_precision": 0.5174076220030711,
+        "brier_score": 0.057576902105725906,
+        "expected_calibration_error": 0.009566963394379853,
+        "calibration_bins": [
+          {
+            "lower": 0.0,
+            "count": 393,
+            "mean_score": 0.022541064552379256,
+            "observed_toxicity": 0.022900763358778626
+          },
+          {
+            "lower": 0.1,
+            "count": 32,
+            "mean_score": 0.14782895980395178,
+            "observed_toxicity": 0.125
+          },
+          {
+            "lower": 0.2,
+            "count": 21,
+            "mean_score": 0.24790098044841397,
+            "observed_toxicity": 0.23809523809523808
+          },
+          {
+            "lower": 0.3,
+            "count": 14,
+            "mean_score": 0.348976950086919,
+            "observed_toxicity": 0.35714285714285715
+          },
+          {
+            "lower": 0.4,
+            "count": 14,
+            "mean_score": 0.4583164127459645,
+            "observed_toxicity": 0.5714285714285714
+          },
+          {
+            "lower": 0.5,
+            "count": 14,
+            "mean_score": 0.5322876415084561,
+            "observed_toxicity": 0.42857142857142855
+          },
+          {
+            "lower": 0.6,
+            "count": 7,
+            "mean_score": 0.6421822844444216,
+            "observed_toxicity": 0.7142857142857143
+          },
+          {
+            "lower": 0.7,
+            "count": 4,
+            "mean_score": 0.7396345276524054,
+            "observed_toxicity": 0.75
+          },
+          {
+            "lower": 0.8,
+            "count": 0,
+            "mean_score": null,
+            "observed_toxicity": null
+          },
+          {
+            "lower": 0.9,
+            "count": 0,
+            "mean_score": null,
+            "observed_toxicity": null
+          }
+        ]
+      }
+    }
+  },
+  "policy": {
+    "previous_eligibility": {
+      "review": 96,
+      "review_rate": 0.12,
+      "direct_count": 704,
+      "direct_accuracy": 0.8991477272727273,
+      "direct_false_allows": 20,
+      "direct_false_flags": 51,
+      "automatic_count": 6,
+      "automatic_coverage": 0.0075,
+      "automatic_accuracy": 0.6666666666666666,
+      "automatic_precision_95pct_lower": 0.2999883213415286
+    },
+    "current": {
+      "review": 96,
+      "review_rate": 0.12,
+      "direct_count": 704,
+      "direct_accuracy": 0.8991477272727273,
+      "direct_false_allows": 20,
+      "direct_false_flags": 51,
+      "automatic_count": 0,
+      "automatic_coverage": 0.0,
+      "automatic_accuracy": null,
+      "automatic_precision_95pct_lower": null
+    },
+    "calibration_trial_validation": {
+      "allow": {
+        "action": "allow",
+        "threshold": 0.175,
+        "support": 418,
+        "accuracy": 0.9712918660287081,
+        "precision_95pct_lower": 0.9504968243240766
+      },
+      "remove": null,
+      "minimum_support": 30,
+      "target_precision_lower_bound": 0.95
+    },
+    "calibration_trial_test": {
+      "review": 116,
+      "review_rate": 0.145,
+      "direct_count": 684,
+      "direct_accuracy": 0.9634502923976608,
+      "direct_false_allows": 25,
+      "direct_false_flags": 0,
+      "automatic_count": 0,
+      "automatic_coverage": 0.0,
+      "automatic_accuracy": null,
+      "automatic_precision_95pct_lower": null
+    }
+  },
+  "runtime": {
+    "platform": "Windows",
+    "torch_threads": 6,
+    "device": "CPU",
+    "cold_first_comment_seconds": 5.369162000002689,
+    "single_average_ms": 54.70034999962081,
+    "batch_32_seconds": 2.256293500002357,
+    "batch_comments_per_second": 14.182552048289184
+  },
+  "limitations": [
+    "Using a public test split independent of SafeNet trial training. Upstream pretraining overlap cannot be ruled out.",
+    "English Civil Comments is a news-comment domain, not YouTube or production traffic.",
+    "Telugu hate-speech benchmark is case-control and measures a narrower task than overall toxicity.",
+    "The contrastive slices are small diagnostic sets. Trial models were selected using English validation only."
+  ]
+}

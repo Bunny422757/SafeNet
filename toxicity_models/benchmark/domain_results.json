@@ -1,0 +1,41 @@
+{
+  "samples": 26,
+  "binary_baseline_correct": 14,
+  "binary_adapted_correct": 18,
+  "pairs": 13,
+  "baseline_pairs_correct": 2,
+  "adapted_pairs_correct": 6,
+  "policy": {
+    "review": 10,
+    "decided": 16,
+    "decided_correct": 11,
+    "automatic_eligible": 3,
+    "automatic_incorrect": 0
+  },
+  "languages": {
+    "English": {
+      "total": 12,
+      "baseline_correct": 5,
+      "adapted_correct": 9,
+      "review": 4
+    },
+    "Telugu Script": {
+      "total": 4,
+      "baseline_correct": 2,
+      "adapted_correct": 1,
+      "review": 4
+    },
+    "Romanized Telugu": {
+      "total": 6,
+      "baseline_correct": 5,
+      "adapted_correct": 5,
+      "review": 1
+    },
+    "Hybrid": {
+      "total": 4,
+      "baseline_correct": 2,
+      "adapted_correct": 3,
+      "review": 1
+    }
+  }
+}

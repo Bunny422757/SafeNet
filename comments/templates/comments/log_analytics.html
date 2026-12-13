@@ -1,0 +1,263 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Moderation History & Timeline | SafeNet AI{% endblock %}
+
+{% block head %}
+<style>
+  .sn-timeline-wrapper {
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+  }
+  @media (max-width: 768px) {
+    .sn-timeline-wrapper {
+      flex-direction: column;
+    }
+  }
+
+  .sn-dates-col {
+    flex: 0 0 280px;
+    width: 100%;
+    max-width: 280px;
+    position: sticky;
+    top: 76px;
+  }
+  @media (max-width: 768px) {
+    .sn-dates-col {
+      flex: 1 1 100%;
+      max-width: 100%;
+      position: static;
+    }
+  }
+
+  .sn-timeline-col {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+
+  .date-item {
+    cursor: pointer;
+    font-size: 0.9rem;
+    font-weight: 500;
+    transition: all 0.15s ease;
+    border-left: 3px solid transparent;
+  }
+  .date-item:hover {
+    background-color: rgba(211, 47, 47, 0.04);
+    border-left-color: var(--sn-primary, #d32f2f);
+  }
+  .date-item.active {
+    background-color: rgba(211, 47, 47, 0.08) !important;
+    color: var(--sn-primary, #d32f2f) !important;
+    border-left-color: var(--sn-primary, #d32f2f) !important;
+    font-weight: 700;
+  }
+
+  .timeline-entry-card {
+    background: #fff;
+    border-radius: var(--sn-radius, 8px);
+    border: 1px solid var(--sn-border, #e2e8f0);
+    box-shadow: var(--sn-shadow-sm, 0 1px 3px rgba(0,0,0,0.06));
+    margin-bottom: 16px;
+    padding: 16px 20px;
+    transition: box-shadow 0.2s ease;
+  }
+  .timeline-entry-card:hover {
+    box-shadow: var(--sn-shadow-md, 0 4px 12px rgba(0,0,0,0.08));
+  }
+
+  .timeline-op-badge {
+    font-size: 0.75rem;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 4px;
+    text-transform: uppercase;
+  }
+  .op-deleted {
+    background: #ffebee;
+    color: #c62828;
+    border: 1px solid #ffcdd2;
+  }
+  .op-kept {
+    background: #edf1fa;
+    color: #34456c;
+    border: 1px solid #d8e0f2;
+  }
+  .op-review {
+    background: #fff8e1;
+    color: #f57f17;
+    border: 1px solid #ffecb3;
+  }
+  .op-default {
+    background: #f5f5f5;
+    color: #616161;
+    border: 1px solid #e0e0e0;
+  }
+
+  /* Support flip inner compatibility if needed */
+  .flip-inner {
+    cursor: pointer;
+  }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="container-fluid px-0" style="max-width: 1380px;">
+
+  <!-- Page Header -->
+  <div class="d-flex flex-wrap justify-content-between align-items-center mb-4 pb-2 border-bottom">
+    <div>
+      <h4 class="font-weight-bold mb-1" style="color: var(--sn-primary, #d32f2f);">Moderation History &amp; Timeline</h4>
+      <div class="small text-muted">
+        {% if current_video_name %}
+          Showing moderation log audit stream for: <strong>{{ current_video_name }}</strong>
+        {% else %}
+          Showing moderation log audit stream across all monitored videos
+        {% endif %}
+      </div>
+    </div>
+    {% if current_video_id %}
+    <div class="d-flex align-items-center" style="gap: 8px;">
+      <a href="{% url 'dashboard_video' current_video_id %}" class="sn-btn sn-btn-outline sn-btn-sm">
+        &larr; Back to Video
+      </a>
+    </div>
+    {% endif %}
+  </div>
+
+  <!-- Two-Column Analytics Layout -->
+  <div class="sn-timeline-wrapper">
+
+    <!-- Left: Dates Column -->
+    <div class="sn-dates-col">
+      <div class="sn-card shadow-sm">
+        <div class="sn-card-header d-flex justify-content-between align-items-center">
+          <span class="font-weight-bold" style="font-size: 0.95rem;">Filter by Date</span>
+          <span class="badge badge-light border">{{ sorted_dates|length }}</span>
+        </div>
+        <div class="sn-card-body p-0">
+          <div class="list-group list-group-flush" id="dateList" role="list">
+            {% for d in sorted_dates %}
+            <div
+              role="listitem"
+              class="list-group-item date-item"
+              data-date="{{ d }}"
+              tabindex="0"
+              aria-label="Select date {{ d }}"
+            >
+              <div class="d-flex justify-content-between align-items-center">
+                <span>{{ d }}</span>
+                <span class="small text-muted">&rsaquo;</span>
+              </div>
+            </div>
+            {% empty %}
+            <div class="list-group-item text-muted text-center py-4 small">
+              No moderation activity logged yet.
+            </div>
+            {% endfor %}
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right: Timeline Stream Column -->
+    <div class="sn-timeline-col">
+      <div class="sn-card shadow-sm mb-3">
+        <div class="sn-card-header d-flex justify-content-between align-items-center">
+          <span class="font-weight-bold" style="font-size: 0.95rem;">Activity Log</span>
+          <span class="small text-muted" id="selectedDateLabel">Select a date</span>
+        </div>
+        <div class="sn-card-body">
+          <div id="timelineArea">
+            <div class="text-center py-5 text-muted">
+              Select a date on the left to view moderation events.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+  // Prepack logs by date from server-rendered JSON
+  let logsByDate = {};
+  try {
+    logsByDate = JSON.parse("{{ timeline_logs_by_date_json|escapejs }}");
+  } catch (e) {
+    console.error("Failed to parse timeline logs JSON:", e);
+  }
+
+  function getOpBadgeClass(operation) {
+    if (!operation) return 'op-default';
+    const op = operation.toLowerCase();
+    if (op.includes('delete') || op.includes('toxic') || op.includes('reject')) return 'op-deleted';
+    if (op.includes('kept') || op.includes('neutral') || op.includes('safe')) return 'op-kept';
+    if (op.includes('review') || op.includes('pending')) return 'op-review';
+    return 'op-default';
+  }
+
+  function renderTimelineForDate(dateKey) {
+    const container = document.getElementById("timelineArea");
+    const dateLabel = document.getElementById("selectedDateLabel");
+    if (dateLabel) {
+      dateLabel.textContent = dateKey;
+    }
+    container.innerHTML = "";
+    const logs = logsByDate[dateKey] || [];
+    if (logs.length === 0) {
+      container.innerHTML = '<div class="alert alert-info mb-0">No comments logged for ' + dateKey + '</div>';
+      return;
+    }
+
+    logs.forEach(function (log, idx) {
+      const card = document.createElement("div");
+      card.className = "timeline-entry-card";
+
+      const badgeCls = getOpBadgeClass(log.operation);
+
+      card.innerHTML = `
+        <div class="d-flex flex-wrap justify-content-between align-items-start mb-2 pb-2 border-bottom">
+          <div class="d-flex align-items-center flex-wrap" style="gap: 8px;">
+            <span class="font-weight-bold text-dark">${log.author || 'Anonymous'}</span>
+            <span class="timeline-op-badge ${badgeCls}">${log.operation || 'Activity'}</span>
+          </div>
+          <div class="small text-muted font-weight-medium">
+            ${log.published_at_ist || ''}
+          </div>
+        </div>
+        <div class="text-secondary" style="font-size: 0.95rem; line-height: 1.5; word-break: break-word;">
+          ${log.text ? log.text.replace(/</g, "&lt;").replace(/>/g, "&gt;") : '<em class="text-muted">No comment text</em>'}
+        </div>
+      `;
+      container.appendChild(card);
+    });
+  }
+
+  document.addEventListener("DOMContentLoaded", function () {
+    document.querySelectorAll(".date-item").forEach(function (li) {
+      li.addEventListener("click", function () {
+        document.querySelectorAll(".date-item").forEach((x) => x.classList.remove("active"));
+        li.classList.add("active");
+        renderTimelineForDate(li.getAttribute("data-date"));
+      });
+      // keyboard activation (Enter/Space)
+      li.addEventListener("keydown", function (e) {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          li.click();
+        }
+      });
+    });
+    // Auto-select first date
+    const first = document.querySelector(".date-item");
+    if (first) {
+      first.click();
+    }
+  });
+</script>
+{% endblock %}

@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src 'self'; form-action 'none'; base-uri 'none'">
+  <title>SafeNet · Interactive demo</title>
+  <link rel="icon" href="./icon.png" type="image/png">
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./app.mjs"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="rail">
+    <a class="brand" href="#queue">safenet<span>.</span></a>
+    <nav aria-label="Demo navigation">
+      <a href="#queue" data-view="queue">Moderation</a>
+      <a href="#models" data-view="models">Model performance</a>
+    </nav>
+    <a class="source" href="https://github.com/Bunny422757/SafeNet">GitHub repository ↗</a>
+  </header>
+  <main id="main">
+    <section class="notice" aria-label="Demo scope"><strong>Interactive demo</strong><span>Fictional comments and preset predictions. Review changes stay in this tab.</span></section>
+    <section id="queue" aria-labelledby="queue-heading">
+      <header class="page-heading">
+        <h1 id="queue-heading" tabindex="-1">Moderation queue</h1>
+        <button type="button" class="quiet" id="reset">Reset demo</button>
+      </header>
+      <section class="video" aria-labelledby="video-title">
+        <div class="video-icon" aria-hidden="true"><span></span></div>
+        <div><p class="channel">Fieldwork Studio</p><h2 id="video-title">A weekend in the workshop</h2></div>
+        <button type="button" class="primary" id="sync">Simulate sync</button>
+        <dl id="stats" class="stats"></dl>
+      </section>
+      <div class="workbench">
+        <section aria-label="Comments" class="queue">
+          <div class="search">
+            <label class="sr-only" for="search">Search comments or authors</label>
+            <input id="search" type="search" placeholder="Search comments or authors" autocomplete="off">
+            <button type="button" class="quiet" id="filter-toggle" aria-expanded="false" aria-controls="filters">Filters</button>
+          </div>
+          <div class="filters" id="filters" hidden>
+            <label>Language <select id="language"><option value="">All languages</option></select></label>
+            <label>Category <select id="category"><option value="">All categories</option></select></label>
+            <label class="check"><input id="disagreement" type="checkbox"> Models disagree</label>
+            <button id="clear-filters" class="quiet" type="button">Clear filters</button>
+          </div>
+          <div class="tabs" role="group" aria-label="Comment status" id="tabs"></div>
+          <p id="results" class="result-count" aria-live="polite"></p>
+          <ul id="comments" class="comments"></ul>
+          <nav class="pagination" aria-label="Comment pages">
+            <button class="quiet" type="button" id="previous">Previous</button>
+            <span id="page"></span>
+            <button class="quiet" type="button" id="next">Next</button>
+          </nav>
+        </section>
+        <aside aria-labelledby="review-heading" class="review">
+          <h2 id="review-heading" tabindex="-1">Review comment</h2>
+          <div id="selection"></div>
+          <div class="activity"><h3>Recent activity</h3><ol id="activity"></ol></div>
+        </aside>
+      </div>
+    </section>
+    <section id="models" aria-labelledby="models-heading" hidden>
+      <header class="page-heading"><h1 id="models-heading" tabindex="-1">Model performance</h1></header>
+      <p class="description">Saved offline evaluations from the full Django project. The interactive queue uses fictional records.</p>
+      <div id="benchmark" class="benchmark"><p>Loading published benchmark results…</p></div>
+    </section>
+    <p class="sr-only" id="announcement" role="status"></p>
+  </main>
+  <dialog id="correction" aria-labelledby="correction-heading">
+    <form method="dialog">
+      <h2 id="correction-heading">Save a review decision</h2>
+      <p>Record a human label for this fictional comment. The original preset prediction stays visible.</p>
+      <label>Classification <select name="status" required></select></label>
+      <label>Toxicity category <select name="category"></select></label>
+      <p id="correction-error" class="error" role="alert" hidden></p>
+      <div class="actions"><button type="button" class="quiet" id="cancel">Cancel</button><button type="submit" class="primary">Save correction</button></div>
+    </form>
+  </dialog>
+</body>
+</html>

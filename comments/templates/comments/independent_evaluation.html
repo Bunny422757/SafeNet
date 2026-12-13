@@ -1,0 +1,112 @@
+<section class="sn-card sn-card-body mb-4" aria-labelledby="independent-heading">
+  <h2 class="sn-section-heading mb-2" id="independent-heading">Independent model evaluation</h2>
+  {% if independent %}
+  <p class="text-muted mb-2">Model evaluated: <strong>{{ independent.active_model }}</strong>. Trial selected on validation: {{ independent.trial_selected_on_validation }}.</p>
+  <p class="small text-muted">TextDetox revision <code>{{ independent.checkpoint|slice:":12" }}</code>. Results group the English toxicity benchmark, Telugu hate-speech proxy, and contrastive tests.</p>
+  {% for slice, models in independent.metrics.items %}
+  <details class="sn-evaluation-model"{% if forloop.first %} open{% endif %}>
+    <summary>{{ slice }}</summary>
+    <div class="sn-scroll-table">
+      <table class="table table-sm sn-evaluation-table">
+        <caption class="sr-only">{{ slice }} model comparison</caption>
+        <thead><tr>
+          <th scope="col">Model</th><th scope="col">Samples</th><th scope="col">Accuracy</th>
+          <th scope="col">Precision</th><th scope="col">Recall</th><th scope="col">Macro F1</th>
+          <th scope="col">Weighted F1</th><th scope="col">ROC-AUC</th><th scope="col">PR-AUC</th>
+        </tr></thead>
+        <tbody>
+          {% for model, scores in models.items %}
+          <tr>
+            <th scope="row">{{ model }}</th>
+            <td>{{ scores.samples }}</td>
+            <td>{{ scores.accuracy|floatformat:3 }}</td>
+            <td>{{ scores.precision|floatformat:3 }}</td>
+            <td>{{ scores.recall|floatformat:3 }}</td>
+            <td>{{ scores.macro_f1|floatformat:3 }}</td>
+            <td>{{ scores.weighted_f1|floatformat:3 }}</td>
+            <td>{% if scores.roc_auc == None %}Not measured{% else %}{{ scores.roc_auc|floatformat:3 }}{% endif %}</td>
+            <td>{% if scores.pr_auc_average_precision == None %}Not measured{% else %}{{ scores.pr_auc_average_precision|floatformat:3 }}{% endif %}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% for model, scores in models.items %}
+    <details class="sn-evaluation-model">
+      <summary>{{ model }} error breakdown</summary>
+      <dl class="row mx-0 my-2">
+        <div class="col-6 col-md"><dt>False positive rate</dt><dd>{% if scores.false_positive_rate == None %}Not measured{% else %}{% widthratio scores.false_positive_rate 1 100 %}%{% endif %}</dd></div>
+        <div class="col-6 col-md"><dt>False negative rate</dt><dd>{% if scores.false_negative_rate == None %}Not measured{% else %}{% widthratio scores.false_negative_rate 1 100 %}%{% endif %}</dd></div>
+        <div class="col-6 col-md"><dt>Brier score</dt><dd>{{ scores.brier_score|floatformat:3 }}</dd></div>
+        <div class="col-6 col-md"><dt>Calibration error</dt><dd>{{ scores.expected_calibration_error|floatformat:3 }}</dd></div>
+      </dl>
+      <div class="row">
+        <div class="col-md-6 sn-scroll-table">
+          <table class="table table-sm sn-heatmap">
+            <caption>Confusion counts</caption>
+            <thead><tr><th scope="col">Actual class</th><th scope="col">Predicted neutral</th><th scope="col">Predicted toxic</th></tr></thead>
+            <tbody>
+              {% for row in scores.confusion_matrix %}
+              <tr><th scope="row">{% if forloop.first %}Neutral{% else %}Toxic{% endif %}</th>{% for value in row %}<td>{{ value }}</td>{% endfor %}</tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+        <div class="col-md-6 sn-scroll-table">
+          <table class="table table-sm">
+            <caption>Per-class performance</caption>
+            <thead><tr><th scope="col">Class</th><th scope="col">Precision</th><th scope="col">Recall</th><th scope="col">F1</th><th scope="col">Support</th></tr></thead>
+            <tbody>
+              {% for label, row in scores.per_class.items %}
+              <tr><th scope="row">{{ label|title }}</th><td>{{ row.precision|floatformat:3 }}</td><td>{{ row.recall|floatformat:3 }}</td><td>{{ row.f1|floatformat:3 }}</td><td>{{ row.support }}</td></tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="sn-scroll-table">
+        <p class="small text-muted mb-2">Example count by predicted score band</p>
+        <div class="sn-reliability-bars">
+          {% for bin in scores.calibration_bins %}
+          <div class="text-center small">
+            <meter min="0" max="{{ scores.samples }}" value="{{ bin.count }}" aria-label="Score band starting at {{ bin.lower|floatformat:1 }}: {{ bin.count }} examples"></meter>
+            <span>{{ bin.lower|floatformat:1 }} · {{ bin.count }}</span>
+          </div>
+          {% endfor %}
+        </div>
+      </div>
+    </details>
+    {% endfor %}
+  </details>
+  {% endfor %}
+  <h3 class="sn-section-heading mt-3 mb-2">Moderation and latency</h3>
+  {% with policy=independent.policy.current runtime=independent.runtime %}
+  <dl class="row mb-0">
+    <div class="col-6 col-md-3"><dt>Sent to review</dt><dd>{% widthratio policy.review_rate 1 100 %}%</dd></div>
+    <div class="col-6 col-md-3"><dt>Direct decision accuracy</dt><dd>{% if policy.direct_accuracy == None %}Not measured{% else %}{% widthratio policy.direct_accuracy 1 100 %}%{% endif %}</dd></div>
+    <div class="col-6 col-md-3"><dt>Eligible for automation</dt><dd>{{ policy.automatic_count }} · {% widthratio policy.automatic_coverage 1 100 %}%</dd></div>
+    <div class="col-6 col-md-3"><dt>Eligible-action accuracy</dt><dd>{% if policy.automatic_accuracy == None %}Not measured{% else %}{% widthratio policy.automatic_accuracy 1 100 %}%{% endif %}</dd></div>
+    <div class="col-6 col-md-3"><dt>Cold first comment</dt><dd>{{ runtime.cold_first_comment_seconds|floatformat:2 }} s</dd></div>
+    <div class="col-6 col-md-3"><dt>Single comment</dt><dd>{{ runtime.single_average_ms|floatformat:1 }} ms</dd></div>
+    <div class="col-6 col-md-3"><dt>Batch throughput</dt><dd>{{ runtime.batch_comments_per_second|floatformat:1 }} comments/s</dd></div>
+    <div class="col-6 col-md-3"><dt>Production accuracy</dt><dd>Not measured</dd></div>
+  </dl>
+  {% endwith %}
+  {% if independent.policy.previous_eligibility %}
+  <p class="small text-muted">The earlier agreement rule would have selected {{ independent.policy.previous_eligibility.automatic_count }} comments for automation. The active checkpoint needs independent precision evidence before it can authorize removal.</p>
+  {% endif %}
+  {% if partial_trial %}
+  <details class="sn-evaluation-model">
+    <summary>Partial BERT trial on the same English test set</summary>
+    <p class="mb-1">Accuracy {{ partial_trial.metrics.accuracy|floatformat:3 }} ? Macro F1 {{ partial_trial.metrics.macro_f1|floatformat:3 }} ? False negative rate {% widthratio partial_trial.metrics.false_negative_rate 1 100 %}%</p>
+    <ul class="mb-0">
+      {% for epoch in partial_trial.history %}
+      <li>Epoch {{ epoch.epoch }} · Training loss {{ epoch.training_loss|floatformat:3 }} · Validation ROC-AUC {{ epoch.validation_roc_auc|floatformat:3 }}</li>
+      {% endfor %}
+    </ul>
+  </details>
+  {% endif %}
+  {% else %}
+  <p class="text-muted mb-0">Not measured. The independent report has not been generated locally.</p>
+  {% endif %}
+</section>

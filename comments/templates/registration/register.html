@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+
+{% block title %}Create Creator Account | SafeNet AI{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center my-4">
+  <div class="col-md-6 col-lg-5">
+    <div class="sn-card shadow-sm border-0" style="border-radius: var(--sn-radius-lg, 12px);">
+      <div class="sn-card-body p-4">
+        <div class="text-center mb-4">
+          <span class="sn-brand-text d-block mb-2">SafeNet AI</span>
+          <h4 class="font-weight-bold mb-1" style="color: var(--sn-primary, #d32f2f);">Join SafeNet AI</h4>
+          <p class="text-muted small mb-0">Create a creator account to protect and moderate your YouTube videos with AI</p>
+        </div>
+
+        <form method="post" novalidate>
+          {% csrf_token %}
+          {% if form.non_field_errors %}
+            <div class="alert alert-danger py-2 small" role="alert">
+              {% for error in form.non_field_errors %}
+                <div>{{ error }}</div>
+              {% endfor %}
+            </div>
+          {% endif %}
+
+          {% for field in form %}
+            <div class="form-group mb-3">
+              <label for="{{ field.id_for_label }}" class="font-weight-bold small text-dark">{{ field.label }}</label>
+              {{ field }}
+              {% if field.help_text %}
+                <small class="form-text text-muted">{{ field.help_text }}</small>
+              {% endif %}
+              {% for error in field.errors %}
+                <small class="text-danger d-block mt-1">{{ error }}</small>
+              {% endfor %}
+            </div>
+          {% endfor %}
+
+          <button class="sn-btn sn-btn-primary sn-btn-block py-2 font-weight-bold mt-4" type="submit">
+            Create Creator Account
+          </button>
+        </form>
+
+        <hr class="my-4" />
+        <div class="text-center small text-muted">
+          Already have a SafeNet AI account? <a href="{% url 'login' %}" class="font-weight-bold" style="color: var(--sn-primary, #d32f2f);">Sign in here &rarr;</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

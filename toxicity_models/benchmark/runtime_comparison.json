@@ -1,0 +1,18 @@
+{
+  "device": "CPU",
+  "torch_threads": 4,
+  "repetitions": 3,
+  "model_load_seconds": 9.643090400000801,
+  "median_seconds": {
+    "single": {
+      "baseline": 0.4833684000041103,
+      "optimized": 0.4476654000027338
+    },
+    "batch32": {
+      "baseline": 8.293615299990051,
+      "optimized": 4.4664808999950765
+    }
+  },
+  "max_absolute_probability_delta": 6.332993507385254e-08,
+  "method": "Same cached checkpoint and inputs in one process; alternating warm runs. Other local validation processes may affect wall time."
+}
